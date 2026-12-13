@@ -1,32 +1,11 @@
 <script>
+import { useI18n } from "@/data/i18n";
+
 export default {
   name: "SERVICE",
-  data() {
-    return {
-      roles: [
-        {
-          num: "01",
-          title: "Fullstack Engineering",
-          summary:
-            "Building end-to-end web applications — pairing scalable Go and Node.js backends with responsive Next.js and Vue.js frontends. I focus closely on performance across the full stack, from database query tuning and API throughput to fast, reliable client-side rendering.",
-          tags: ["Go", "Node.js", "Next.js", "Vue.js", "Performance"],
-        },
-        {
-          num: "02",
-          title: "DevOps & Cloud Infrastructure",
-          summary:
-            "Automating reliable delivery pipelines and cloud environments — from NGINX and Docker containers to Kubernetes orchestration, Terraform IaC, and security-first operations.",
-          tags: ["Docker", "Kubernetes", "Terraform", "CI/CD & Security"],
-        },
-        {
-          num: "03",
-          title: "System Analysis & Leadership",
-          summary:
-            "Translating business goals into clear architectural blueprints, choosing pragmatic tech stacks, balancing cloud infrastructure budgets, and guiding engineering teams to ship.",
-          tags: ["System Architecture", "Tech Stack", "Cost Optimization", "Team Delivery"],
-        },
-      ],
-    };
+  setup() {
+    const { content } = useI18n();
+    return { content };
   },
 };
 </script>
@@ -36,20 +15,18 @@ export default {
     <div class="ed-container">
       <div class="ed-section-grid">
         <div class="ed-margin-col" data-reveal style="--i: 0">
-          <p class="ed-section-num ed-mono">02 — ROLES</p>
-          <p class="ed-margin-note">
-            Three disciplines I move between across hands-on builds and team leadership.
-          </p>
+          <p class="ed-section-num ed-mono">{{ content.roles.sectionNum }}</p>
+          <p class="ed-margin-note">{{ content.roles.marginNote }}</p>
         </div>
 
         <div class="ed-roles-content">
           <h2 class="ed-section-title ed-display" data-reveal style="--i: 1">
-            Where I add the most leverage in a team.
+            {{ content.roles.title }}
           </h2>
 
           <ol class="ed-role-list">
             <li
-              v-for="(role, idx) in roles"
+              v-for="(role, idx) in content.roles.items"
               :key="role.num"
               class="ed-role-row"
               data-reveal
@@ -62,7 +39,7 @@ export default {
 
               <div class="ed-role-detail">
                 <p class="ed-role-summary">{{ role.summary }}</p>
-                <ul class="ed-tag-list" aria-label="Focus areas">
+                <ul class="ed-tag-list" :aria-label="content.roles.focusAria">
                   <li v-for="tag in role.tags" :key="tag" class="ed-tag ed-mono">
                     {{ tag }}
                   </li>

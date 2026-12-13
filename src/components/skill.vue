@@ -1,31 +1,11 @@
 <script>
+import { useI18n } from "@/data/i18n";
+
 export default {
   name: "SKILL",
-  data() {
-    return {
-      groups: [
-        {
-          category: "Backend & APIs",
-          note: "Primary daily stack for high-throughput services",
-          items: ["Go (Golang)", "Rust", "Node.js", "ExpressJS", "Supabase", "Python / Django", "Laravel"],
-        },
-        {
-          category: "Cloud & DevOps",
-          note: "Containerization, orchestration & IaC",
-          items: ["Docker", "Kubernetes", "Terraform", "Ansible", "AWS", "Google Cloud (GCP)", "Proxmox", "NGINX"],
-        },
-        {
-          category: "Frontend & Web",
-          note: "Full-stack product delivery",
-          items: ["Next.js", "Vue.js", "Nuxt.js", "React"],
-        },
-        {
-          category: "CI/CD, Data & Observability",
-          note: "Pipelines, messaging & security telemetry",
-          items: ["Jenkins", "GitHub", "Apache Kafka", "MQTT", "OpenSearch", "Logstash", "Grafana"],
-        },
-      ],
-    };
+  setup() {
+    const { content } = useI18n();
+    return { content };
   },
 };
 </script>
@@ -35,22 +15,20 @@ export default {
     <div class="ed-container">
       <div class="ed-section-grid">
         <div class="ed-margin-col" data-reveal style="--i: 0">
-          <p class="ed-section-num ed-mono">04 — STACK</p>
-          <p class="ed-margin-note">
-            Production tools and platforms used across shipped client and internal systems.
-          </p>
+          <p class="ed-section-num ed-mono">{{ content.skills.sectionNum }}</p>
+          <p class="ed-margin-note">{{ content.skills.marginNote }}</p>
         </div>
 
         <div class="ed-skills-content">
           <h2 class="ed-section-title ed-display" data-reveal style="--i: 1">
-            Technical Stack
+            {{ content.skills.title }}
           </h2>
 
           <!-- F3 Tabular spec sheet -->
           <div class="ed-spec-table">
             <div
-              v-for="(group, idx) in groups"
-              :key="group.category"
+              v-for="(group, idx) in content.skills.groups"
+              :key="idx"
               class="ed-spec-row"
               data-reveal
               :style="{ '--i': idx }"
@@ -164,7 +142,8 @@ export default {
   border: var(--rule-hair) solid var(--color-rule);
   color: var(--color-ink);
   border-radius: var(--radius-sharp);
-  transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+  transition: border-color var(--dur-short) var(--ease-out),
+    background-color var(--dur-short) var(--ease-out);
 }
 
 .ed-spec-chip:hover {
