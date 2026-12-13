@@ -1,0 +1,406 @@
+{
+  "navbar": {
+    "location": "BANDUNG, INDONESIA",
+    "discipline": "SOFTWARE FULLSTACK · DEVOPS · SYSTEM ENGINEERING",
+    "brandFirst": "Mirza Aditya",
+    "brandLast": "Deliantama",
+    "homeAria": "Mirza Aditya Deliantama — Beranda",
+    "primaryNavAria": "Navigasi utama",
+    "menuOpen": "MENU",
+    "menuClose": "TUTUP",
+    "downloadCv": "Unduh CV",
+    "langAria": "Ganti bahasa",
+    "links": {
+      "home": "Beranda",
+      "about": "Tentang",
+      "roles": "Peran",
+      "experience": "Pengalaman",
+      "work": "Karya",
+      "contact": "Kontak"
+    }
+  },
+  "hero": {
+    "kicker": "FULLSTACK SOFTWARE ENGINEER · DEVOPS · SYSTEM ENGINEER",
+    "title": "Mirza Aditya Deliantama",
+    "sub": "Membangun aplikasi web end-to-end, infrastruktur cloud yang tangguh, dan sistem berperforma tinggi.",
+    "lede": "Lebih dari enam tahun merilis produk full-stack dengan Go, Node.js, Next.js, dan Vue.js bersama infrastruktur Kubernetes dan Terraform — mulai dari arsitektur dan optimasi performa hingga memimpin tim engineering dan keamanan sistem.",
+    "ctaPrimary": "Lihat Karya Pilihan",
+    "ctaCv": "Unduh CV",
+    "ctaEmail": "Kirim Email",
+    "portraitAlt": "Potret Mirza Aditya Deliantama",
+    "portraitCaption": "FIG. 01 — ME, MYSELF, AND I",
+    "stats": [
+      { "value": "6+", "label": "Tahun di produksi" },
+      { "value": "50+", "label": "Proyek dirilis" },
+      { "value": "30+", "label": "Klien & tim" }
+    ]
+  },
+  "about": {
+    "sectionNum": "01 — TENTANG",
+    "marginNote": "S1 Fisika, Universitas Padjadjaran. Kini merancang sistem full-stack & cloud dari Bandung.",
+    "title": "Panggil saja Mirza — fullstack & DevOps engineer yang membangun sistem cepat dan selalu andal.",
+    "paragraphs": [
+      "Saya mengawali latar belakang di Fisika Universitas Padjadjaran, yang melatih saya memecah masalah kompleks menjadi model yang rapi dan teruji. Selama lebih dari 6 tahun terakhir, saya menerapkan disiplin itu di seluruh stack — membangun API skalabel dengan Go dan Node.js, antarmuka responsif dengan Next.js dan Vue.js, mengoptimalkan performa end-to-end, serta mengotomatisasi deployment dengan Docker, Kubernetes, dan Terraform.",
+      "Selain membangun produk secara langsung di Xtremax, saya juga berpengalaman memimpin delivery tim engineering dan keamanan infrastruktur sebagai IT DevOps & Security Manager di IDE Asia serta Assistant Vice President of Engineering di PLABS.ID."
+    ],
+    "ledger": {
+      "email": "EMAIL",
+      "phone": "TELEPON",
+      "languages": "BAHASA",
+      "languagesValue": "Indonesia · Inggris",
+      "interests": "MINAT",
+      "interestsValue": "Teknologi · Musik · Game",
+      "meeting": "JADWAL DISKUSI",
+      "meetingCta": "Jadwalkan panggilan 30 menit",
+      "profiles": "PROFIL"
+    }
+  },
+  "roles": {
+    "sectionNum": "02 — PERAN",
+    "marginNote": "Tiga disiplin utama yang saya jalani antara pengembangan langsung dan kepemimpinan tim.",
+    "title": "Di mana saya memberi dampak terbesar dalam tim.",
+    "focusAria": "Area fokus",
+    "items": [
+      {
+        "num": "01",
+        "title": "Fullstack Engineering",
+        "summary": "Membangun aplikasi web secara end-to-end — memadukan backend Go dan Node.js yang skalabel dengan frontend Next.js dan Vue.js yang responsif. Fokus kuat pada performa di seluruh lapisan, dari optimasi query database dan throughput API hingga rendering sisi klien yang cepat.",
+        "tags": ["Go", "Node.js", "Next.js", "Vue.js", "Performa"]
+      },
+      {
+        "num": "02",
+        "title": "DevOps & Infrastruktur Cloud",
+        "summary": "Mengotomatisasi pipeline delivery dan lingkungan cloud yang andal — mulai dari NGINX dan kontainer Docker hingga orkestrasi Kubernetes, Terraform IaC, serta operasional berbasis keamanan.",
+        "tags": ["Docker", "Kubernetes", "Terraform", "CI/CD & Keamanan"]
+      },
+      {
+        "num": "03",
+        "title": "Analisis Sistem & Kepemimpinan",
+        "summary": "Menerjemahkan tujuan bisnis menjadi cetak biru arsitektur yang jelas, memilih tech stack yang pragmatis, menjaga efisiensi biaya cloud, dan membimbing tim engineering hingga rilis.",
+        "tags": ["Arsitektur Sistem", "Pemilihan Stack", "Efisiensi Biaya", "Delivery Tim"]
+      }
+    ]
+  },
+  "experience": {
+    "sectionNum": "03 — PENGALAMAN",
+    "marginNote": "Perjalanan karier dari engineering langsung, manajemen DevOps, hingga latar belakang akademik.",
+    "title": "Karier & Pendidikan",
+    "careerHeading": "RIWAYAT KARIER",
+    "educationHeading": "PENDIDIKAN",
+    "techAria": "Teknologi yang digunakan",
+    "items": [
+      {
+        "period": "2026 — Sekarang",
+        "role": "Software Developer (Fullstack)",
+        "org": "Xtremax",
+        "location": "Bandung, Jawa Barat",
+        "summary": "Merancang, membangun, menguji, dan merilis fitur perangkat lunak full-stack, menyelesaikan kendala produksi, serta mendorong optimasi performa aplikasi dan pengujian infrastruktur.",
+        "stack": ["Next.js", "Node.js", "Go", "Supabase", "AWS"]
+      },
+      {
+        "period": "2025 — 2026",
+        "role": "IT DevOps & Security Manager",
+        "org": "IDE Asia",
+        "location": "Bandung, Jawa Barat",
+        "summary": "Mengelola sumber daya tim engineering, memastikan kesiapan proyek untuk tim delivery, menangani insiden produksi kritikal, serta bertanggung jawab atas keamanan dan observabilitas infrastruktur.",
+        "stack": ["Jenkins", "GitHub", "OpenSearch", "Logstash", "Grafana"]
+      },
+      {
+        "period": "2024 — 2025",
+        "role": "Assistant Vice President of Engineering",
+        "org": "PLABS.ID",
+        "location": "Bandung, Jawa Barat",
+        "summary": "Memimpin alokasi SDM engineering, mengawal kesiapan teknis lintas proyek klien, serta turun langsung menyelesaikan persoalan arsitektur dan produksi yang kompleks.",
+        "stack": ["Kubernetes", "Go", "Node.js", "Docker", "Terraform"]
+      },
+      {
+        "period": "2021 — 2024",
+        "role": "Senior Software Engineer",
+        "org": "PLABS.ID",
+        "location": "Bandung, Jawa Barat",
+        "summary": "Berfokus pada Backend dan DevOps engineering — membangun layanan skalabel, meningkatkan performa, mengelola pipeline CI/CD, dan berkolaborasi lintas fungsi.",
+        "stack": ["Go", "Node.js", "Vue.js", "NGINX"]
+      },
+      {
+        "period": "2022",
+        "role": "DevOps Trainer",
+        "org": "Sanbercode",
+        "location": "Bandung, Jawa Barat",
+        "summary": "Mengajar fundamental DevOps bagi calon engineer, mencakup jalur karier DevOps, konfigurasi NGINX, dan alur kerja praktis Docker.",
+        "stack": ["NGINX", "Docker"]
+      }
+    ],
+    "education": [
+      {
+        "period": "2017 — 2021",
+        "degree": "S1 Fisika (BSc)",
+        "school": "Universitas Padjadjaran",
+        "location": "Jatinangor, Jawa Barat",
+        "details": "IPK 3.36. Skripsi: “Eigenvalue Calculation Based on Hamiltonian Matrix using Block Matrix Technique: Case Study on Graphene.”"
+      },
+      {
+        "period": "2014 — 2017",
+        "degree": "Matematika & Ilmu Pengetahuan Alam (MIPA 1)",
+        "school": "SMA Negeri 20 Bandung",
+        "location": "Bandung, Jawa Barat",
+        "details": "Peringkat ke-13 dari seluruh siswa lulusan (nilai Ujian Nasional: 33.00)."
+      }
+    ]
+  },
+  "skills": {
+    "sectionNum": "04 — TEKNOLOGI",
+    "marginNote": "Perangkat dan platform produksi yang digunakan pada berbagai sistem klien dan internal.",
+    "title": "Stack Teknis",
+    "groups": [
+      {
+        "category": "Backend & API",
+        "note": "Stack harian utama untuk layanan berkinerja tinggi",
+        "items": ["Go (Golang)", "Rust", "Node.js", "ExpressJS", "Supabase", "Python / Django", "Laravel"]
+      },
+      {
+        "category": "Cloud & DevOps",
+        "note": "Kontainerisasi, orkestrasi & IaC",
+        "items": ["Docker", "Kubernetes", "Terraform", "Ansible", "AWS", "Google Cloud (GCP)", "Proxmox", "NGINX"]
+      },
+      {
+        "category": "Frontend & Web",
+        "note": "Pengembangan produk full-stack",
+        "items": ["Next.js", "Vue.js", "Nuxt.js", "React"]
+      },
+      {
+        "category": "CI/CD, Data & Observabilitas",
+        "note": "Pipeline, messaging & telemetri keamanan",
+        "items": ["Jenkins", "GitHub", "Apache Kafka", "MQTT", "OpenSearch", "Logstash", "Grafana"]
+      }
+    ]
+  },
+  "work": {
+    "sectionNum": "05 — KARYA PILIHAN",
+    "title": "Proyek Pilihan",
+    "filterAria": "Filter proyek berdasarkan kategori",
+    "scrollCue": "GULIR →",
+    "stackAria": "Tech stack",
+    "privateLabel": "Internal / Privat",
+    "previewAltSuffix": "pratinjau aplikasi",
+    "filters": [
+      { "id": "all", "label": "Semua" },
+      { "id": "product", "label": "Produk & SaaS" },
+      { "id": "enterprise", "label": "Pem. & Korporasi" },
+      { "id": "iot", "label": "IoT & Data" }
+    ],
+    "projects": [
+      {
+        "id": "rallyrank",
+        "category": "product",
+        "kind": "Platform Olahraga & Gamifikasi",
+        "title": "RallyRank",
+        "summary": "Platform komunitas dan manajemen klub tenis Padel serba ada — mempermudah registrasi anggota, matchmaking otomatis, turnamen, papan skor real-time, dan peringkat aktif.",
+        "stack": ["Next.js", "Go"],
+        "href": "https://www.rallyrank.id",
+        "cta": "Kunjungi Proyek",
+        "image": "rallyrank.png"
+      },
+      {
+        "id": "faxtor-assessment",
+        "category": "product",
+        "kind": "Platform Asesmen Psikologi",
+        "title": "Faxtor Online Assessment",
+        "summary": "Aplikasi tes psikologi untuk mengukur profil kognitif, perilaku, dan kebiasaan kandidat — telah digunakan lebih dari 1.000 peserta dari berbagai perusahaan di Indonesia.",
+        "stack": ["Next.js", "Go", "Kubernetes"],
+        "href": "https://carrol-dash.online-assessment.co.id",
+        "cta": "Kunjungi Proyek",
+        "image": "carrol.png"
+      },
+      {
+        "id": "katahukum",
+        "category": "product",
+        "kind": "Platform Legal Tech",
+        "title": "KataHukum",
+        "summary": "Platform informasi hukum yang mengindeks peraturan dan artikel hukum Indonesia dengan mesin pencari toleran salah ketik berbasis text similarity.",
+        "stack": ["Next.js", "Go", "Kubernetes"],
+        "href": "https://katahukum.id",
+        "cta": "Kunjungi Proyek",
+        "image": "katahukum.png"
+      },
+      {
+        "id": "eclip",
+        "category": "enterprise",
+        "kind": "WebApp Monitoring Media & Sentimen",
+        "title": "E-Clip (Pemprov Jabar)",
+        "summary": "Sistem kliping berita dan analisis sentimen terpusat yang membantu pejabat Pemerintah Provinsi Jawa Barat memantau pemberitaan media secara efisien.",
+        "stack": ["Next.js", "Go"],
+        "href": "https://eclip.jabarprov.go.id",
+        "cta": "Kunjungi Proyek",
+        "image": "eclip.png"
+      },
+      {
+        "id": "atr-bpn",
+        "category": "enterprise",
+        "kind": "Peta Web Geospasial 3D",
+        "title": "ATR/BPN Geospatial Map",
+        "summary": "Aplikasi peta spasial interaktif berbasis Bing Maps untuk menghitung jarak, luas lahan, serta memvisualisasikan aset bangunan 3D.",
+        "stack": ["React", "ExpressJS"],
+        "href": "https://bhumi.atrbpn.go.id/peta",
+        "cta": "Kunjungi Proyek",
+        "image": "jica.png"
+      },
+      {
+        "id": "emx",
+        "category": "product",
+        "kind": "Platform Keterlibatan Karyawan",
+        "title": "Employee Experience (EMX)",
+        "summary": "Platform asesmen dan umpan balik karyawan berbasis chat yang menilai setiap jawaban serta melacak perkembangan keterlibatan dan kinerja tim.",
+        "stack": ["Next.js", "Go"],
+        "href": "https://app.employee-experience.id",
+        "cta": "Kunjungi Proyek",
+        "image": "emx.png"
+      },
+      {
+        "id": "spiffify",
+        "category": "product",
+        "kind": "Perencana Outfit & Lemari Digital",
+        "title": "Spiffify",
+        "summary": "Aplikasi katalog pakaian dan rekomendasi outfit yang memungkinkan pengguna memberi anotasi pada setiap item untuk merancang gaya harian.",
+        "stack": ["Vue.js", "ExpressJS", "Flutter"],
+        "href": "https://play.google.com/store/apps/details?id=app.spiffify.spiffify_app&hl=en",
+        "cta": "Lihat di Play Store",
+        "image": "spiffify.png"
+      },
+      {
+        "id": "icdr",
+        "category": "enterprise",
+        "kind": "Portal Organisasi Riset",
+        "title": "Indonesian Center for Drugs Research",
+        "summary": "Portal publik ICDR yang menyajikan riset regulasi farmasi lengkap dengan visualisasi grafik Tableau interaktif.",
+        "stack": ["Next.js", "Go"],
+        "href": "https://icdr.or.id",
+        "cta": "Kunjungi Proyek",
+        "image": "icdr.png"
+      },
+      {
+        "id": "avivid",
+        "category": "enterprise",
+        "kind": "Platform Web MarTech",
+        "title": "AviviD.ai",
+        "summary": "Platform web internasional untuk perusahaan MarTech asal Taiwan yang menghadirkan analitik perilaku pelanggan bagi klien enterprise.",
+        "stack": ["Next.js", "Node.js", "Strapi"],
+        "href": "https://global.avividai.com/en",
+        "cta": "Kunjungi Proyek",
+        "image": "avivid.png"
+      },
+      {
+        "id": "crystalsea",
+        "category": "product",
+        "kind": "WebApp E-Commerce",
+        "title": "Crystal of The Sea",
+        "summary": "Etalase dan aplikasi transaksi e-commerce untuk merek makanan sehat asal Singapura yang menyediakan produk ikan teri dan pangan alami.",
+        "stack": ["Next.js", "Vue.js", "ExpressJS"],
+        "href": "https://crystalsea.sg",
+        "cta": "Kunjungi Proyek",
+        "image": "crystalsea.png"
+      },
+      {
+        "id": "singgalang",
+        "category": "enterprise",
+        "kind": "Manajemen Inventaris Logam Mulia",
+        "title": "Singgalang Inventory",
+        "summary": "Aplikasi manajemen inventaris dengan pemindai barcode khusus untuk bisnis emas dan berlian agar pencatatan stok akurat dan mudah diaudit.",
+        "stack": ["Vue.js", "Laravel", "Go"],
+        "href": "https://infinity88.id",
+        "cta": "Kunjungi Proyek",
+        "image": "singgalang.png"
+      },
+      {
+        "id": "faxtor-profile",
+        "category": "enterprise",
+        "kind": "Portal Profil Perusahaan",
+        "title": "Faxtor Indonesia",
+        "summary": "Situs profil perusahaan dan katalog instrumen psikologi yang menampilkan layanan asesmen serta direktori praktisi Faxtor.",
+        "stack": ["Next.js", "Go"],
+        "href": "https://faxtor.co.id",
+        "cta": "Kunjungi Proyek",
+        "image": "faxtor.png"
+      },
+      {
+        "id": "mastermine",
+        "category": "iot",
+        "kind": "Telemetri & Kontrol IoT",
+        "title": "Mastermine",
+        "summary": "Dashboard telemetri mikrokontroler real-time yang mengalirkan data sensor melalui Kafka sekaligus memicu aktuator jarak jauh dari web.",
+        "stack": ["Nuxt.js", "Go", "Apache Kafka"],
+        "href": "",
+        "cta": "",
+        "image": "mastermine.png"
+      },
+      {
+        "id": "mqtt-ubs",
+        "category": "iot",
+        "kind": "WebApp Monitoring IoT",
+        "title": "POC MQTT UBS",
+        "summary": "Antarmuka pemantauan perangkat secara real-time menggunakan broker MQTT Paho untuk memonitor status perangkat keras terhubung.",
+        "stack": ["Nuxt.js", "Go", "MQTT"],
+        "href": "",
+        "cta": "",
+        "image": "ubs.png"
+      },
+      {
+        "id": "teraa",
+        "category": "iot",
+        "kind": "WebApp Pengukuran Instrumen",
+        "title": "Teraa",
+        "summary": "Platform pengukuran instrumen laboratorium dan lingkungan untuk mencatat parameter seperti pH serta telemetri air limbah.",
+        "stack": ["Nuxt.js", "Go"],
+        "href": "",
+        "cta": "",
+        "image": "teraa.png"
+      },
+      {
+        "id": "kifisika",
+        "category": "enterprise",
+        "kind": "Sistem Backoffice Akademik",
+        "title": "Aplikasi Penilaian Dosen",
+        "summary": "Portal backoffice evaluasi dosen Departemen Fisika Universitas Padjadjaran untuk memantau keaktifan publikasi jurnal Scopus.",
+        "stack": ["Python", "Django", "HTML/CSS/JS"],
+        "href": "",
+        "cta": "",
+        "image": "kifisika.png"
+      }
+    ]
+  },
+  "contact": {
+    "sectionNum": "06 — KONTAK",
+    "marginNote": "Terbuka untuk peluang peran engineering, diskusi kepemimpinan teknis, dan kolaborasi proyek.",
+    "title": "Ada peran atau proyek yang ingin didiskusikan? Kirim pesan.",
+    "form": {
+      "nameLabel": "NAMA LENGKAP",
+      "namePlaceholder": "Nama Anda",
+      "emailLabel": "EMAIL",
+      "emailPlaceholder": "anda@perusahaan.com",
+      "subjectLabel": "SUBJEK",
+      "subjectPlaceholder": "Peluang karier, konsultasi arsitektur, atau sapaan",
+      "messageLabel": "PESAN",
+      "messagePlaceholder": "Ceritakan sedikit tentang tim, ruang lingkup, atau jadwal...",
+      "submit": "Kirim Pesan",
+      "submitting": "Mengirim...",
+      "success": "Pesan terkirim — terima kasih! Saya akan segera membalas.",
+      "errorFallback": "Gagal mengirim pesan. Silakan kirim email langsung.",
+      "networkError": "Gangguan jaringan — silakan coba lagi atau email ke me@mrzdtydlntm.my.id."
+    },
+    "direct": {
+      "email": "EMAIL LANGSUNG",
+      "phone": "TELEPON",
+      "location": "LOKASI",
+      "locationValue": "Bandung, Jawa Barat, Indonesia",
+      "quickActions": "AKSI CEPAT",
+      "downloadCv": "Unduh CV",
+      "bookMeeting": "Jadwalkan Meeting"
+    },
+    "footer": {
+      "wordmark": "Mirza Aditya Deliantama",
+      "tagline": "Software Fullstack, DevOps & System Engineering — Bandung, Indonesia.",
+      "socialsAria": "Tautan media sosial",
+      "rights": "Hak cipta dilindungi."
+    }
+  }
+}
+

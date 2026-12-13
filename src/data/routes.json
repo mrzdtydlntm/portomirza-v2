@@ -1,0 +1,32 @@
+{
+  "appRoutes": [
+    {
+      "path": "/",
+      "name": "home",
+      "view": "index"
+    }
+  ],
+  "nav": [
+    { "id": "home", "key": "home" },
+    { "id": "about", "key": "about" },
+    { "id": "services", "key": "roles" },
+    { "id": "education", "key": "experience" },
+    { "id": "work", "key": "work" },
+    { "id": "contact", "key": "contact" }
+  ],
+  "external": {
+    "cv": "https://drive.google.com/file/d/1ZiGINIJx16nrwvC33csx8SNSJ_Ofqqj2/view?usp=sharing",
+    "calendar": "https://calendar.app.google/3YD6cLPi4VdLWFYL6",
+    "email": "me@mrzdtydlntm.my.id",
+    "emailHref": "mailto:me@mrzdtydlntm.my.id",
+    "phoneDisplay": "+62 813-9447-3670",
+    "phoneHref": "tel:+6281394473670"
+  },
+  "socials": [
+    { "label": "GitHub", "href": "https://github.com/mrzdtydlntm" },
+    { "label": "GitLab", "href": "https://gitlab.com/mrzdtydlntm" },
+    { "label": "LinkedIn", "href": "https://www.linkedin.com/in/mrzdtydlntm/" },
+    { "label": "Instagram", "href": "https://www.instagram.com/hoyitsmir/" }
+  ]
+}
+

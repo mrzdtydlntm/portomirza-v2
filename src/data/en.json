@@ -1,0 +1,406 @@
+{
+  "navbar": {
+    "location": "BANDUNG, INDONESIA",
+    "discipline": "SOFTWARE FULLSTACK · DEVOPS · SYSTEM ENGINEERING",
+    "brandFirst": "Mirza Aditya",
+    "brandLast": "Deliantama",
+    "homeAria": "Mirza Aditya Deliantama — Home",
+    "primaryNavAria": "Primary",
+    "menuOpen": "MENU",
+    "menuClose": "CLOSE",
+    "downloadCv": "Download CV",
+    "langAria": "Switch language",
+    "links": {
+      "home": "Home",
+      "about": "About",
+      "roles": "Roles",
+      "experience": "Experience",
+      "work": "Work",
+      "contact": "Contact"
+    }
+  },
+  "hero": {
+    "kicker": "FULLSTACK SOFTWARE ENGINEER · DEVOPS · SYSTEM ENGINEER",
+    "title": "Mirza Aditya Deliantama",
+    "sub": "Building end-to-end web applications, resilient cloud infrastructure, and high-performance systems.",
+    "lede": "Over six years shipping full-stack products with Go, Node.js, Next.js, and Vue.js alongside Kubernetes and Terraform infrastructure — from hands-on architecture and performance tuning to leading engineering and security operations.",
+    "ctaPrimary": "Explore Selected Work",
+    "ctaCv": "Download CV",
+    "ctaEmail": "Send an Email",
+    "portraitAlt": "Portrait of Mirza Aditya Deliantama",
+    "portraitCaption": "FIG. 01 — ME, MYSELF, AND I",
+    "stats": [
+      { "value": "6+", "label": "Years in production" },
+      { "value": "50+", "label": "Projects shipped" },
+      { "value": "30+", "label": "Clients & teams" }
+    ]
+  },
+  "about": {
+    "sectionNum": "01 — ABOUT",
+    "marginNote": "BSc Physics, Padjadjaran University. Now engineering full-stack & cloud systems from Bandung.",
+    "title": "Just call me Mirza — a fullstack & DevOps engineer who builds fast systems that stay up.",
+    "paragraphs": [
+      "I started in theoretical physics at Padjadjaran University, which trained me to break complex problems into clean, testable models. Over the past 6+ years, I have applied that discipline across the full stack — building scalable APIs in Go and Node.js, crafting responsive interfaces in Next.js and Vue.js, tuning end-to-end performance, and automating deployments with Docker, Kubernetes, and Terraform.",
+      "Alongside hands-on coding at Xtremax, I have led engineering delivery and infrastructure security as an IT DevOps & Security Manager at IDE Asia and Assistant Vice President of Engineering at PLABS.ID."
+    ],
+    "ledger": {
+      "email": "EMAIL",
+      "phone": "PHONE",
+      "languages": "LANGUAGES",
+      "languagesValue": "Indonesia · English",
+      "interests": "INTERESTS",
+      "interestsValue": "Tech · Music · Games",
+      "meeting": "MEETING",
+      "meetingCta": "Book a 30-min call",
+      "profiles": "PROFILES"
+    }
+  },
+  "roles": {
+    "sectionNum": "02 — ROLES",
+    "marginNote": "Three disciplines I move between across hands-on builds and team leadership.",
+    "title": "Where I add the most leverage in a team.",
+    "focusAria": "Focus areas",
+    "items": [
+      {
+        "num": "01",
+        "title": "Fullstack Engineering",
+        "summary": "Building end-to-end web applications — pairing scalable Go and Node.js backends with responsive Next.js and Vue.js frontends. I focus closely on performance across the full stack, from database query tuning and API throughput to fast, reliable client-side rendering.",
+        "tags": ["Go", "Node.js", "Next.js", "Vue.js", "Performance"]
+      },
+      {
+        "num": "02",
+        "title": "DevOps & Cloud Infrastructure",
+        "summary": "Automating reliable delivery pipelines and cloud environments — from NGINX and Docker containers to Kubernetes orchestration, Terraform IaC, and security-first operations.",
+        "tags": ["Docker", "Kubernetes", "Terraform", "CI/CD & Security"]
+      },
+      {
+        "num": "03",
+        "title": "System Analysis & Leadership",
+        "summary": "Translating business goals into clear architectural blueprints, choosing pragmatic tech stacks, balancing cloud infrastructure budgets, and guiding engineering teams to ship.",
+        "tags": ["System Architecture", "Tech Stack", "Cost Optimization", "Team Delivery"]
+      }
+    ]
+  },
+  "experience": {
+    "sectionNum": "03 — EXPERIENCE",
+    "marginNote": "Career progression across hands-on engineering, DevOps management, and academic foundations.",
+    "title": "Career & Education",
+    "careerHeading": "CAREER HISTORY",
+    "educationHeading": "EDUCATION",
+    "techAria": "Technologies used",
+    "items": [
+      {
+        "period": "2026 — Present",
+        "role": "Software Developer (Fullstack)",
+        "org": "Xtremax",
+        "location": "Bandung, West Java",
+        "summary": "Designing, building, testing, and deploying full-stack software features, resolving production issues, and driving application performance optimization and infrastructure testing.",
+        "stack": ["Next.js", "Node.js", "Go", "Supabase", "AWS"]
+      },
+      {
+        "period": "2025 — 2026",
+        "role": "IT DevOps & Security Manager",
+        "org": "IDE Asia",
+        "location": "Bandung, West Java",
+        "summary": "Managed engineering resources, oversaw project readiness for delivery teams, resolved critical production incidents, and owned infrastructure security and observability.",
+        "stack": ["Jenkins", "GitHub", "OpenSearch", "Logstash", "Grafana"]
+      },
+      {
+        "period": "2024 — 2025",
+        "role": "Assistant Vice President of Engineering",
+        "org": "PLABS.ID",
+        "location": "Bandung, West Java",
+        "summary": "Led engineering manpower allocation, ensured technical readiness across client projects, and stepped in to resolve complex architectural and production issues.",
+        "stack": ["Kubernetes", "Go", "Node.js", "Docker", "Terraform"]
+      },
+      {
+        "period": "2021 — 2024",
+        "role": "Senior Software Engineer",
+        "org": "PLABS.ID",
+        "location": "Bandung, West Java",
+        "summary": "Specialized in Backend and DevOps engineering — building scalable services, tuning performance, managing CI/CD pipelines, and partnering with cross-functional teams.",
+        "stack": ["Go", "Node.js", "Vue.js", "NGINX"]
+      },
+      {
+        "period": "2022",
+        "role": "DevOps Trainer",
+        "org": "Sanbercode",
+        "location": "Bandung, West Java",
+        "summary": "Taught aspiring engineers DevOps fundamentals, covering the DevOps career path, NGINX configuration, and practical Docker workflows.",
+        "stack": ["NGINX", "Docker"]
+      }
+    ],
+    "education": [
+      {
+        "period": "2017 — 2021",
+        "degree": "BSc in Physics",
+        "school": "Padjadjaran University",
+        "location": "Jatinangor, West Java",
+        "details": "GPA 3.36. Thesis: “Eigenvalue Calculation Based on Hamiltonian Matrix using Block Matrix Technique: Case Study on Graphene.”"
+      },
+      {
+        "period": "2014 — 2017",
+        "degree": "Mathematics & Natural Sciences (MIPA 1)",
+        "school": "SMA Negeri 20 Bandung",
+        "location": "Bandung, West Java",
+        "details": "Ranked 13th across the graduating class (National Exam score: 33.00)."
+      }
+    ]
+  },
+  "skills": {
+    "sectionNum": "04 — STACK",
+    "marginNote": "Production tools and platforms used across shipped client and internal systems.",
+    "title": "Technical Stack",
+    "groups": [
+      {
+        "category": "Backend & APIs",
+        "note": "Primary daily stack for high-throughput services",
+        "items": ["Go (Golang)", "Rust", "Node.js", "ExpressJS", "Supabase", "Python / Django", "Laravel"]
+      },
+      {
+        "category": "Cloud & DevOps",
+        "note": "Containerization, orchestration & IaC",
+        "items": ["Docker", "Kubernetes", "Terraform", "Ansible", "AWS", "Google Cloud (GCP)", "Proxmox", "NGINX"]
+      },
+      {
+        "category": "Frontend & Web",
+        "note": "Full-stack product delivery",
+        "items": ["Next.js", "Vue.js", "Nuxt.js", "React"]
+      },
+      {
+        "category": "CI/CD, Data & Observability",
+        "note": "Pipelines, messaging & security telemetry",
+        "items": ["Jenkins", "GitHub", "Apache Kafka", "MQTT", "OpenSearch", "Logstash", "Grafana"]
+      }
+    ]
+  },
+  "work": {
+    "sectionNum": "05 — SELECTED WORK",
+    "title": "Selected Projects",
+    "filterAria": "Filter projects by category",
+    "scrollCue": "SCROLL →",
+    "stackAria": "Tech stack",
+    "privateLabel": "Internal / Private",
+    "previewAltSuffix": "application preview",
+    "filters": [
+      { "id": "all", "label": "All Work" },
+      { "id": "product", "label": "Product & SaaS" },
+      { "id": "enterprise", "label": "Gov & Enterprise" },
+      { "id": "iot", "label": "IoT & Data" }
+    ],
+    "projects": [
+      {
+        "id": "rallyrank",
+        "category": "product",
+        "kind": "Sport & Gamification Platform",
+        "title": "RallyRank",
+        "summary": "All-in-one community and club management platform for Padel tennis — streamlining member registration, automated matchmaking, tournaments, real-time scoreboards, and active rankings.",
+        "stack": ["Next.js", "Go"],
+        "href": "https://www.rallyrank.id",
+        "cta": "Visit Project",
+        "image": "rallyrank.png"
+      },
+      {
+        "id": "faxtor-assessment",
+        "category": "product",
+        "kind": "Psychology Assessment Platform",
+        "title": "Faxtor Online Assessment",
+        "summary": "Psychological testing platform measuring cognitive, behavioral, and habitual profiles for candidates — used by 1,000+ participants across Indonesian enterprises.",
+        "stack": ["Next.js", "Go", "Kubernetes"],
+        "href": "https://carrol-dash.online-assessment.co.id",
+        "cta": "Visit Project",
+        "image": "carrol.png"
+      },
+      {
+        "id": "katahukum",
+        "category": "product",
+        "kind": "Legal Tech Platform",
+        "title": "KataHukum",
+        "summary": "Legal information platform indexing Indonesian statutes and articles with a typo-tolerant, text-similarity search engine so users locate relevant regulations fast.",
+        "stack": ["Next.js", "Go", "Kubernetes"],
+        "href": "https://katahukum.id",
+        "cta": "Visit Project",
+        "image": "katahukum.png"
+      },
+      {
+        "id": "eclip",
+        "category": "enterprise",
+        "kind": "Media Monitoring & Sentiment WebApp",
+        "title": "E-Clip (West Java Gov)",
+        "summary": "Centralized news-clipping and sentiment monitoring platform helping West Java government officials track and analyze public media coverage.",
+        "stack": ["Next.js", "Go"],
+        "href": "https://eclip.jabarprov.go.id",
+        "cta": "Visit Project",
+        "image": "eclip.png"
+      },
+      {
+        "id": "atr-bpn",
+        "category": "enterprise",
+        "kind": "3D Geospatial Web Map",
+        "title": "ATR/BPN Geospatial Map",
+        "summary": "Interactive spatial web application built on Bing Maps for measuring distances, areas, land parcels, and 3D building assets.",
+        "stack": ["React", "ExpressJS"],
+        "href": "https://bhumi.atrbpn.go.id/peta",
+        "cta": "Visit Project",
+        "image": "jica.png"
+      },
+      {
+        "id": "emx",
+        "category": "product",
+        "kind": "Employee Engagement Platform",
+        "title": "Employee Experience (EMX)",
+        "summary": "Chat-driven employee assessment and feedback platform that scores responses and tracks team engagement and performance trends over time.",
+        "stack": ["Next.js", "Go"],
+        "href": "https://app.employee-experience.id",
+        "cta": "Visit Project",
+        "image": "emx.png"
+      },
+      {
+        "id": "spiffify",
+        "category": "product",
+        "kind": "Wardrobe & Outfit Planner",
+        "title": "Spiffify",
+        "summary": "Wardrobe catalog and outfit-suggestion app allowing users to annotate individual clothing items and curate daily looks effortlessly.",
+        "stack": ["Vue.js", "ExpressJS", "Flutter"],
+        "href": "https://play.google.com/store/apps/details?id=app.spiffify.spiffify_app&hl=en",
+        "cta": "View on Play Store",
+        "image": "spiffify.png"
+      },
+      {
+        "id": "icdr",
+        "category": "enterprise",
+        "kind": "Research Organization Portal",
+        "title": "Indonesian Center for Drugs Research",
+        "summary": "Public portal for ICDR presenting pharmaceutical regulatory research alongside embedded interactive Tableau visualizations.",
+        "stack": ["Next.js", "Go"],
+        "href": "https://icdr.or.id",
+        "cta": "Visit Project",
+        "image": "icdr.png"
+      },
+      {
+        "id": "avivid",
+        "category": "enterprise",
+        "kind": "MarTech Web Platform",
+        "title": "AviviD.ai",
+        "summary": "International web platform for a Taiwan-based MarTech company delivering customer-behavior analytics to enterprise clients.",
+        "stack": ["Next.js", "Node.js", "Strapi"],
+        "href": "https://global.avividai.com/en",
+        "cta": "Visit Project",
+        "image": "avivid.png"
+      },
+      {
+        "id": "crystalsea",
+        "category": "product",
+        "kind": "E-Commerce WebApp",
+        "title": "Crystal of The Sea",
+        "summary": "Storefront and transaction web application for a Singapore-based healthy food brand specializing in anchovy and natural food products.",
+        "stack": ["Next.js", "Vue.js", "ExpressJS"],
+        "href": "https://crystalsea.sg",
+        "cta": "Visit Project",
+        "image": "crystalsea.png"
+      },
+      {
+        "id": "singgalang",
+        "category": "enterprise",
+        "kind": "Precious Goods Inventory",
+        "title": "Singgalang Inventory",
+        "summary": "Barcode-enabled inventory management system tailored for gold and diamond retailers to maintain accurate, auditable stock records.",
+        "stack": ["Vue.js", "Laravel", "Go"],
+        "href": "https://infinity88.id",
+        "cta": "Visit Project",
+        "image": "singgalang.png"
+      },
+      {
+        "id": "faxtor-profile",
+        "category": "enterprise",
+        "kind": "Corporate Web Portal",
+        "title": "Faxtor Indonesia",
+        "summary": "Company profile and psychological-instrument showcase detailing Faxtor's assessment catalog and practitioner directory.",
+        "stack": ["Next.js", "Go"],
+        "href": "https://faxtor.co.id",
+        "cta": "Visit Project",
+        "image": "faxtor.png"
+      },
+      {
+        "id": "mastermine",
+        "category": "iot",
+        "kind": "IoT Telemetry & Control",
+        "title": "Mastermine",
+        "summary": "Real-time microcontroller telemetry dashboard enabling operators to stream sensor data via Kafka and trigger remote actuators from the web.",
+        "stack": ["Nuxt.js", "Go", "Apache Kafka"],
+        "href": "",
+        "cta": "",
+        "image": "mastermine.png"
+      },
+      {
+        "id": "mqtt-ubs",
+        "category": "iot",
+        "kind": "IoT Monitoring WebApp",
+        "title": "POC MQTT UBS",
+        "summary": "Real-time device fleet monitoring interface powered by an MQTT Paho broker for tracking connected hardware status.",
+        "stack": ["Nuxt.js", "Go", "MQTT"],
+        "href": "",
+        "cta": "",
+        "image": "ubs.png"
+      },
+      {
+        "id": "teraa",
+        "category": "iot",
+        "kind": "Instrument Measurement WebApp",
+        "title": "Teraa",
+        "summary": "Environmental and laboratory measurement platform recording instrument parameters such as pH and wastewater telemetry.",
+        "stack": ["Nuxt.js", "Go"],
+        "href": "",
+        "cta": "",
+        "image": "teraa.png"
+      },
+      {
+        "id": "kifisika",
+        "category": "enterprise",
+        "kind": "Academic Backoffice System",
+        "title": "Aplikasi Penilaian Dosen",
+        "summary": "Backoffice evaluation portal for the Physics Department at Padjadjaran University tracking lecturer Scopus journal publications.",
+        "stack": ["Python", "Django", "HTML/CSS/JS"],
+        "href": "",
+        "cta": "",
+        "image": "kifisika.png"
+      }
+    ]
+  },
+  "contact": {
+    "sectionNum": "06 — CONTACT",
+    "marginNote": "Open to engineering roles, technical leadership conversations, and project collaborations.",
+    "title": "Have a role or project in mind? Send me a note.",
+    "form": {
+      "nameLabel": "FULL NAME",
+      "namePlaceholder": "Your name",
+      "emailLabel": "EMAIL",
+      "emailPlaceholder": "you@company.com",
+      "subjectLabel": "SUBJECT",
+      "subjectPlaceholder": "Role opportunity, architecture consult, or hello",
+      "messageLabel": "MESSAGE",
+      "messagePlaceholder": "Tell me a bit about the team, scope, or timeline...",
+      "submit": "Send Message",
+      "submitting": "Sending...",
+      "success": "Message sent — thank you! I will get back to you soon.",
+      "errorFallback": "Could not send message. Please email me directly.",
+      "networkError": "Network error — please try again or email me@mrzdtydlntm.my.id."
+    },
+    "direct": {
+      "email": "DIRECT EMAIL",
+      "phone": "PHONE",
+      "location": "LOCATION",
+      "locationValue": "Bandung, West Java, Indonesia",
+      "quickActions": "QUICK ACTIONS",
+      "downloadCv": "Download CV",
+      "bookMeeting": "Book a Meeting"
+    },
+    "footer": {
+      "wordmark": "Mirza Aditya Deliantama",
+      "tagline": "Software Fullstack, DevOps & System Engineering — Bandung, Indonesia.",
+      "socialsAria": "Social links",
+      "rights": "All rights reserved."
+    }
+  }
+}
+

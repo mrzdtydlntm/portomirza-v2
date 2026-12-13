@@ -1,6 +1,12 @@
 <script>
+import { useI18n } from "@/data/i18n";
+
 export default {
   name: "FOOTER",
+  setup() {
+    const { content, routes } = useI18n();
+    return { content, routes };
+  },
   data() {
     return {
       name: "",
@@ -8,15 +14,9 @@ export default {
       subject: "",
       message: "",
       isSubmitting: false,
-      statusType: "", // "success" | "error" | ""
+      statusType: "",
       statusMessage: "",
       currentYear: new Date().getFullYear(),
-      socials: [
-        { label: "GitHub", href: "https://github.com/mrzdtydlntm" },
-        { label: "GitLab", href: "https://gitlab.com/mrzdtydlntm" },
-        { label: "LinkedIn", href: "https://www.linkedin.com/in/mrzdtydlntm/" },
-        { label: "Instagram", href: "https://www.instagram.com/hoyitsmir/" },
-      ],
     };
   },
   methods: {
@@ -41,19 +41,19 @@ export default {
 
         if (response.status === 200) {
           this.statusType = "success";
-          this.statusMessage = "Message sent — thank you! I will get back to you soon.";
+          this.statusMessage = this.content.contact.form.success;
           this.name = "";
           this.email = "";
           this.subject = "";
           this.message = "";
         } else {
           this.statusType = "error";
-          this.statusMessage = json.message || "Could not send message. Please email me directly.";
+          this.statusMessage = json.message || this.content.contact.form.errorFallback;
         }
       } catch (err) {
         console.error(err);
         this.statusType = "error";
-        this.statusMessage = "Network error — please try again or email me@mrzdtydlntm.my.id.";
+        this.statusMessage = this.content.contact.form.networkError;
       } finally {
         this.isSubmitting = false;
       }
@@ -69,15 +69,13 @@ export default {
       <div class="ed-container">
         <div class="ed-section-grid">
           <div class="ed-margin-col" data-reveal style="--i: 0">
-            <p class="ed-section-num ed-mono">06 — CONTACT</p>
-            <p class="ed-margin-note">
-              Open to engineering roles, technical leadership conversations, and project collaborations.
-            </p>
+            <p class="ed-section-num ed-mono">{{ content.contact.sectionNum }}</p>
+            <p class="ed-margin-note">{{ content.contact.marginNote }}</p>
           </div>
 
           <div class="ed-contact-content" data-reveal style="--i: 1">
             <h2 class="ed-section-title ed-display">
-              Have a role or project in mind? Send me a note.
+              {{ content.contact.title }}
             </h2>
 
             <div class="ed-contact-grid">
@@ -85,27 +83,31 @@ export default {
               <form ref="form" @submit.prevent="sendEmail" class="ed-form">
                 <div class="ed-form-row">
                   <div class="ed-field">
-                    <label for="contact-name" class="ed-label ed-mono">FULL NAME</label>
+                    <label for="contact-name" class="ed-label ed-mono">
+                      {{ content.contact.form.nameLabel }}
+                    </label>
                     <input
                       id="contact-name"
                       name="name"
                       v-model="name"
                       type="text"
                       autocomplete="name"
-                      placeholder="Your name"
+                      :placeholder="content.contact.form.namePlaceholder"
                       class="ed-input ed-focus"
                       required
                     />
                   </div>
                   <div class="ed-field">
-                    <label for="contact-email" class="ed-label ed-mono">EMAIL</label>
+                    <label for="contact-email" class="ed-label ed-mono">
+                      {{ content.contact.form.emailLabel }}
+                    </label>
                     <input
                       id="contact-email"
                       name="email"
                       v-model="email"
                       type="email"
                       autocomplete="email"
-                      placeholder="you@company.com"
+                      :placeholder="content.contact.form.emailPlaceholder"
                       class="ed-input ed-focus"
                       required
                     />
@@ -113,26 +115,30 @@ export default {
                 </div>
 
                 <div class="ed-field">
-                  <label for="contact-subject" class="ed-label ed-mono">SUBJECT</label>
+                  <label for="contact-subject" class="ed-label ed-mono">
+                    {{ content.contact.form.subjectLabel }}
+                  </label>
                   <input
                     id="contact-subject"
                     name="subject"
                     v-model="subject"
                     type="text"
-                    placeholder="Role opportunity, architecture consult, or hello"
+                    :placeholder="content.contact.form.subjectPlaceholder"
                     class="ed-input ed-focus"
                     required
                   />
                 </div>
 
                 <div class="ed-field">
-                  <label for="contact-message" class="ed-label ed-mono">MESSAGE</label>
+                  <label for="contact-message" class="ed-label ed-mono">
+                    {{ content.contact.form.messageLabel }}
+                  </label>
                   <textarea
                     id="contact-message"
                     name="message"
                     v-model="message"
                     rows="4"
-                    placeholder="Tell me a bit about the team, scope, or timeline..."
+                    :placeholder="content.contact.form.messagePlaceholder"
                     class="ed-textarea ed-focus"
                     required
                   ></textarea>
@@ -144,7 +150,7 @@ export default {
                     class="ed-btn-primary"
                     :disabled="isSubmitting"
                   >
-                    {{ isSubmitting ? "Sending..." : "Send Message" }}
+                    {{ isSubmitting ? content.contact.form.submitting : content.contact.form.submit }}
                     <span v-if="!isSubmitting" class="ed-arrow" aria-hidden="true">→</span>
                   </button>
 
@@ -164,43 +170,43 @@ export default {
               <aside class="ed-direct">
                 <dl class="ed-direct-list">
                   <div class="ed-direct-item">
-                    <dt class="ed-mono">DIRECT EMAIL</dt>
+                    <dt class="ed-mono">{{ content.contact.direct.email }}</dt>
                     <dd>
-                      <a href="mailto:me@mrzdtydlntm.my.id" class="ed-direct-link ed-focus">
-                        me@mrzdtydlntm.my.id
+                      <a :href="routes.external.emailHref" class="ed-direct-link ed-focus">
+                        {{ routes.external.email }}
                       </a>
                     </dd>
                   </div>
                   <div class="ed-direct-item">
-                    <dt class="ed-mono">PHONE</dt>
+                    <dt class="ed-mono">{{ content.contact.direct.phone }}</dt>
                     <dd>
-                      <a href="tel:+6281394473670" class="ed-direct-link ed-focus">
-                        +62 813-9447-3670
+                      <a :href="routes.external.phoneHref" class="ed-direct-link ed-focus">
+                        {{ routes.external.phoneDisplay }}
                       </a>
                     </dd>
                   </div>
                   <div class="ed-direct-item">
-                    <dt class="ed-mono">LOCATION</dt>
-                    <dd>Bandung, West Java, Indonesia</dd>
+                    <dt class="ed-mono">{{ content.contact.direct.location }}</dt>
+                    <dd>{{ content.contact.direct.locationValue }}</dd>
                   </div>
                   <div class="ed-direct-item">
-                    <dt class="ed-mono">QUICK ACTIONS</dt>
+                    <dt class="ed-mono">{{ content.contact.direct.quickActions }}</dt>
                     <dd class="ed-quick-links">
                       <a
-                        href="https://drive.google.com/file/d/1ZiGINIJx16nrwvC33csx8SNSJ_Ofqqj2/view?usp=sharing"
+                        :href="routes.external.cv"
                         target="_blank"
                         rel="noopener noreferrer"
                         class="ed-direct-link ed-focus"
                       >
-                        Download CV ↗
+                        {{ content.contact.direct.downloadCv }} ↗
                       </a>
                       <a
-                        href="https://calendar.app.google/3YD6cLPi4VdLWFYL6"
+                        :href="routes.external.calendar"
                         target="_blank"
                         rel="noopener noreferrer"
                         class="ed-direct-link ed-focus"
                       >
-                        Book a Meeting ↗
+                        {{ content.contact.direct.bookMeeting }} ↗
                       </a>
                     </dd>
                   </div>
@@ -218,15 +224,13 @@ export default {
         <hr class="ed-rule-double" aria-hidden="true" />
         <div class="ed-mast-footer">
           <div class="ed-mast-brand">
-            <p class="ed-mast-wordmark ed-display">Mirza Aditya Deliantama</p>
-            <p class="ed-mast-tagline">
-              Software Fullstack, DevOps &amp; System Engineering — Bandung, Indonesia.
-            </p>
+            <p class="ed-mast-wordmark ed-display">{{ content.contact.footer.wordmark }}</p>
+            <p class="ed-mast-tagline">{{ content.contact.footer.tagline }}</p>
           </div>
 
           <div class="ed-mast-meta">
-            <ul class="ed-footer-links" aria-label="Social links">
-              <li v-for="social in socials" :key="social.label">
+            <ul class="ed-footer-links" :aria-label="content.contact.footer.socialsAria">
+              <li v-for="social in routes.socials" :key="social.label">
                 <a
                   :href="social.href"
                   target="_blank"
@@ -238,7 +242,7 @@ export default {
               </li>
             </ul>
             <p class="ed-copyright ed-mono">
-              © {{ currentYear }} Mirza Aditya Deliantama. All rights reserved.
+              © {{ currentYear }} {{ content.contact.footer.wordmark }}. {{ content.contact.footer.rights }}
             </p>
           </div>
         </div>

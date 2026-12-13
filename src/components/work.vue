@@ -1,218 +1,45 @@
 <script>
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useI18n } from "@/data/i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const WORK_IMAGES = {
+  "rallyrank.png": require("@/assets/images/work/rallyrank.png"),
+  "carrol.png": require("@/assets/images/work/carrol.png"),
+  "katahukum.png": require("@/assets/images/work/katahukum.png"),
+  "eclip.png": require("@/assets/images/work/eclip.png"),
+  "jica.png": require("@/assets/images/work/jica.png"),
+  "emx.png": require("@/assets/images/work/emx.png"),
+  "spiffify.png": require("@/assets/images/work/spiffify.png"),
+  "icdr.png": require("@/assets/images/work/icdr.png"),
+  "avivid.png": require("@/assets/images/work/avivid.png"),
+  "crystalsea.png": require("@/assets/images/work/crystalsea.png"),
+  "singgalang.png": require("@/assets/images/work/singgalang.png"),
+  "faxtor.png": require("@/assets/images/work/faxtor.png"),
+  "mastermine.png": require("@/assets/images/work/mastermine.png"),
+  "ubs.png": require("@/assets/images/work/ubs.png"),
+  "teraa.png": require("@/assets/images/work/teraa.png"),
+  "kifisika.png": require("@/assets/images/work/kifisika.png"),
+};
+
 export default {
   name: "WORK",
+  setup() {
+    const { locale, content } = useI18n();
+    return { locale, content };
+  },
   data() {
     return {
       activeFilter: "all",
       activeIndex: 0,
-      filters: [
-        { id: "all", label: "All Work" },
-        { id: "product", label: "Product & SaaS" },
-        { id: "enterprise", label: "Gov & Enterprise" },
-        { id: "iot", label: "IoT & Data" },
-      ],
-      projects: [
-        {
-          id: "rallyrank",
-          category: "product",
-          kind: "Sport & Gamification Platform",
-          title: "RallyRank",
-          summary:
-            "All-in-one community and club management platform for Padel tennis — streamlining member registration, automated matchmaking, tournaments, real-time scoreboards, and active rankings.",
-          stack: ["Next.js", "Go"],
-          href: "https://www.rallyrank.id",
-          cta: "Visit Project",
-          image: require("@/assets/images/work/rallyrank.png"),
-        },
-        {
-          id: "faxtor-assessment",
-          category: "product",
-          kind: "Psychology Assessment Platform",
-          title: "Faxtor Online Assessment",
-          summary:
-            "Psychological testing platform measuring cognitive, behavioral, and habitual profiles for candidates — used by 1,000+ participants across Indonesian enterprises.",
-          stack: ["Next.js", "Go", "Kubernetes"],
-          href: "https://carrol-dash.online-assessment.co.id",
-          cta: "Visit Project",
-          image: require("@/assets/images/work/carrol.png"),
-        },
-        {
-          id: "katahukum",
-          category: "product",
-          kind: "Legal Tech Platform",
-          title: "KataHukum",
-          summary:
-            "Legal information platform indexing Indonesian statutes and articles with a typo-tolerant, text-similarity search engine so users locate relevant regulations fast.",
-          stack: ["Next.js", "Go", "Kubernetes"],
-          href: "https://katahukum.id",
-          cta: "Visit Project",
-          image: require("@/assets/images/work/katahukum.png"),
-        },
-        {
-          id: "eclip",
-          category: "enterprise",
-          kind: "Media Monitoring & Sentiment WebApp",
-          title: "E-Clip (West Java Gov)",
-          summary:
-            "Centralized news-clipping and sentiment monitoring platform helping West Java government officials track and analyze public media coverage.",
-          stack: ["Next.js", "Go"],
-          href: "https://eclip.jabarprov.go.id",
-          cta: "Visit Project",
-          image: require("@/assets/images/work/eclip.png"),
-        },
-        {
-          id: "atr-bpn",
-          category: "enterprise",
-          kind: "3D Geospatial Web Map",
-          title: "ATR/BPN Geospatial Map",
-          summary:
-            "Interactive spatial web application built on Bing Maps for measuring distances, areas, land parcels, and 3D building assets.",
-          stack: ["React", "ExpressJS"],
-          href: "https://bhumi.atrbpn.go.id/peta",
-          cta: "Visit Project",
-          image: require("@/assets/images/work/jica.png"),
-        },
-        {
-          id: "emx",
-          category: "product",
-          kind: "Employee Engagement Platform",
-          title: "Employee Experience (EMX)",
-          summary:
-            "Chat-driven employee assessment and feedback platform that scores responses and tracks team engagement and performance trends over time.",
-          stack: ["Next.js", "Go"],
-          href: "https://app.employee-experience.id",
-          cta: "Visit Project",
-          image: require("@/assets/images/work/emx.png"),
-        },
-        {
-          id: "spiffify",
-          category: "product",
-          kind: "Wardrobe & Outfit Planner",
-          title: "Spiffify",
-          summary:
-            "Wardrobe catalog and outfit-suggestion app allowing users to annotate individual clothing items and curate daily looks effortlessly.",
-          stack: ["Vue.js", "ExpressJS", "Flutter"],
-          href: "https://play.google.com/store/apps/details?id=app.spiffify.spiffify_app&hl=en",
-          cta: "View on Play Store",
-          image: require("@/assets/images/work/spiffify.png"),
-        },
-        {
-          id: "icdr",
-          category: "enterprise",
-          kind: "Research Organization Portal",
-          title: "Indonesian Center for Drugs Research",
-          summary:
-            "Public portal for ICDR presenting pharmaceutical regulatory research alongside embedded interactive Tableau visualizations.",
-          stack: ["Next.js", "Go"],
-          href: "https://icdr.or.id",
-          cta: "Visit Project",
-          image: require("@/assets/images/work/icdr.png"),
-        },
-        {
-          id: "avivid",
-          category: "enterprise",
-          kind: "MarTech Web Platform",
-          title: "AviviD.ai",
-          summary:
-            "International web platform for a Taiwan-based MarTech company delivering customer-behavior analytics to enterprise clients.",
-          stack: ["Next.js", "Node.js", "Strapi"],
-          href: "https://global.avividai.com/en",
-          cta: "Visit Project",
-          image: require("@/assets/images/work/avivid.png"),
-        },
-        {
-          id: "crystalsea",
-          category: "product",
-          kind: "E-Commerce WebApp",
-          title: "Crystal of The Sea",
-          summary:
-            "Storefront and transaction web application for a Singapore-based healthy food brand specializing in anchovy and natural food products.",
-          stack: ["Next.js", "Vue.js", "ExpressJS"],
-          href: "https://crystalsea.sg",
-          cta: "Visit Project",
-          image: require("@/assets/images/work/crystalsea.png"),
-        },
-        {
-          id: "singgalang",
-          category: "enterprise",
-          kind: "Precious Goods Inventory",
-          title: "Singgalang Inventory",
-          summary:
-            "Barcode-enabled inventory management system tailored for gold and diamond retailers to maintain accurate, auditable stock records.",
-          stack: ["Vue.js", "Laravel", "Go"],
-          href: "https://infinity88.id",
-          cta: "Visit Project",
-          image: require("@/assets/images/work/singgalang.png"),
-        },
-        {
-          id: "faxtor-profile",
-          category: "enterprise",
-          kind: "Corporate Web Portal",
-          title: "Faxtor Indonesia",
-          summary:
-            "Company profile and psychological-instrument showcase detailing Faxtor's assessment catalog and practitioner directory.",
-          stack: ["Next.js", "Go"],
-          href: "https://faxtor.co.id",
-          cta: "Visit Project",
-          image: require("@/assets/images/work/faxtor.png"),
-        },
-        {
-          id: "mastermine",
-          category: "iot",
-          kind: "IoT Telemetry & Control",
-          title: "Mastermine",
-          summary:
-            "Real-time microcontroller telemetry dashboard enabling operators to stream sensor data via Kafka and trigger remote actuators from the web.",
-          stack: ["Nuxt.js", "Go", "Apache Kafka"],
-          href: "",
-          cta: "",
-          image: require("@/assets/images/work/mastermine.png"),
-        },
-        {
-          id: "mqtt-ubs",
-          category: "iot",
-          kind: "IoT Monitoring WebApp",
-          title: "POC MQTT UBS",
-          summary:
-            "Real-time device fleet monitoring interface powered by an MQTT Paho broker for tracking connected hardware status.",
-          stack: ["Nuxt.js", "Go", "MQTT"],
-          href: "",
-          cta: "",
-          image: require("@/assets/images/work/ubs.png"),
-        },
-        {
-          id: "teraa",
-          category: "iot",
-          kind: "Instrument Measurement WebApp",
-          title: "Teraa",
-          summary:
-            "Environmental and laboratory measurement platform recording instrument parameters such as pH and wastewater telemetry.",
-          stack: ["Nuxt.js", "Go"],
-          href: "",
-          cta: "",
-          image: require("@/assets/images/work/teraa.png"),
-        },
-        {
-          id: "kifisika",
-          category: "enterprise",
-          kind: "Academic Backoffice System",
-          title: "Aplikasi Penilaian Dosen",
-          summary:
-            "Backoffice evaluation portal for the Physics Department at Padjadjaran University tracking lecturer Scopus journal publications.",
-          stack: ["Python", "Django", "HTML/CSS/JS"],
-          href: "",
-          cta: "",
-          image: require("@/assets/images/work/kifisika.png"),
-        },
-      ],
     };
   },
   computed: {
+    projects() {
+      return this.content.work.projects;
+    },
     filteredProjects() {
       if (this.activeFilter === "all") return this.projects;
       return this.projects.filter((p) => p.category === this.activeFilter);
@@ -222,6 +49,13 @@ export default {
     },
     formattedCurrent() {
       return String(Math.min(this.activeIndex + 1, this.filteredProjects.length)).padStart(2, "0");
+    },
+  },
+  watch: {
+    locale() {
+      this.$nextTick(() => {
+        ScrollTrigger.refresh();
+      });
     },
   },
   mounted() {
@@ -246,6 +80,9 @@ export default {
     }
   },
   methods: {
+    resolveImage(file) {
+      return WORK_IMAGES[file] || "";
+    },
     countFor(id) {
       if (id === "all") return this.projects.length;
       return this.projects.filter((p) => p.category === id).length;
@@ -350,14 +187,14 @@ export default {
       <div class="ed-container">
         <div class="ed-work-top">
           <div class="ed-work-heading">
-            <p class="ed-section-num ed-mono">05 — SELECTED WORK</p>
-            <h2 class="ed-section-title ed-display">Selected Projects</h2>
+            <p class="ed-section-num ed-mono">{{ content.work.sectionNum }}</p>
+            <h2 class="ed-section-title ed-display">{{ content.work.title }}</h2>
           </div>
 
           <div class="ed-work-controls">
-            <div class="ed-filters" role="group" aria-label="Filter projects by category">
+            <div class="ed-filters" role="group" :aria-label="content.work.filterAria">
               <button
-                v-for="f in filters"
+                v-for="f in content.work.filters"
                 :key="f.id"
                 type="button"
                 class="ed-filter-btn ed-mono ed-focus"
@@ -380,7 +217,7 @@ export default {
                   style="transform: scaleX(0.06)"
                 ></span>
               </span>
-              <span class="ed-scroll-cue ed-mono">SCROLL →</span>
+              <span class="ed-scroll-cue ed-mono">{{ content.work.scrollCue }}</span>
             </div>
           </div>
         </div>
@@ -397,8 +234,8 @@ export default {
             <figure class="ed-hcard-media">
               <span class="ed-hcard-num ed-mono">{{ formatIndex(idx) }}</span>
               <img
-                :src="project.image"
-                :alt="`${project.title} application preview`"
+                :src="resolveImage(project.image)"
+                :alt="`${project.title} ${content.work.previewAltSuffix}`"
                 loading="lazy"
                 class="ed-hcard-img"
               />
@@ -423,7 +260,7 @@ export default {
               <p class="ed-hcard-summary">{{ project.summary }}</p>
 
               <div class="ed-hcard-foot">
-                <ul class="ed-hcard-stack" aria-label="Tech stack">
+                <ul class="ed-hcard-stack" :aria-label="content.work.stackAria">
                   <li v-for="tech in project.stack" :key="tech" class="ed-stack-pill ed-mono">
                     {{ tech }}
                   </li>
@@ -441,7 +278,7 @@ export default {
                     <span class="ed-arrow ed-arrow-up" aria-hidden="true">↗</span>
                   </a>
                   <span v-else class="ed-private-note ed-mono">
-                    Internal / Private
+                    {{ content.work.privateLabel }}
                   </span>
                 </div>
               </div>
@@ -647,7 +484,8 @@ export default {
   border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-sharp);
   scroll-snap-align: start;
-  transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+  transition: border-color var(--dur-short) var(--ease-out),
+    transform var(--dur-short) var(--ease-out);
 }
 
 @media (prefers-reduced-motion: no-preference) {

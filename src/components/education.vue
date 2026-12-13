@@ -1,73 +1,11 @@
 <script>
+import { useI18n } from "@/data/i18n";
+
 export default {
   name: "EDUCATION",
-  data() {
-    return {
-      experiences: [
-        {
-          period: "2026 — Present",
-          role: "Software Developer (Fullstack)",
-          org: "Xtremax",
-          location: "Bandung, West Java",
-          summary:
-            "Designing, building, testing, and deploying full-stack software features, resolving production issues, and driving application performance optimization and infrastructure testing.",
-          stack: ["Next.js", "Node.js", "Go", "Supabase", "AWS"],
-        },
-        {
-          period: "2025 — 2026",
-          role: "IT DevOps & Security Manager",
-          org: "IDE Asia",
-          location: "Bandung, West Java",
-          summary:
-            "Managed engineering resources, oversaw project readiness for delivery teams, resolved critical production incidents, and owned infrastructure security and observability.",
-          stack: ["Jenkins", "GitHub", "OpenSearch", "Logstash", "Grafana"],
-        },
-        {
-          period: "2024 — 2025",
-          role: "Assistant Vice President of Engineering",
-          org: "PLABS.ID",
-          location: "Bandung, West Java",
-          summary:
-            "Led engineering manpower allocation, ensured technical readiness across client projects, and stepped in to resolve complex architectural and production issues.",
-          stack: ["Kubernetes", "Go", "Node.js", "Docker", "Terraform"],
-        },
-        {
-          period: "2021 — 2024",
-          role: "Senior Software Engineer",
-          org: "PLABS.ID",
-          location: "Bandung, West Java",
-          summary:
-            "Specialized in Backend and DevOps engineering — building scalable services, tuning performance, managing CI/CD pipelines, and partnering with cross-functional teams.",
-          stack: ["Go", "Node.js", "Vue.js", "NGINX"],
-        },
-        {
-          period: "2022",
-          role: "DevOps Trainer",
-          org: "Sanbercode",
-          location: "Bandung, West Java",
-          summary:
-            "Taught aspiring engineers DevOps fundamentals, covering the DevOps career path, NGINX configuration, and practical Docker workflows.",
-          stack: ["NGINX", "Docker"],
-        },
-      ],
-      education: [
-        {
-          period: "2017 — 2021",
-          degree: "BSc in Physics",
-          school: "Padjadjaran University",
-          location: "Jatinangor, West Java",
-          details:
-            "GPA 3.36. Thesis: “Eigenvalue Calculation Based on Hamiltonian Matrix using Block Matrix Technique: Case Study on Graphene.”",
-        },
-        {
-          period: "2014 — 2017",
-          degree: "Mathematics & Natural Sciences (MIPA 1)",
-          school: "SMA Negeri 20 Bandung",
-          location: "Bandung, West Java",
-          details: "Ranked 13th across the graduating class (National Exam score: 33.00).",
-        },
-      ],
-    };
+  setup() {
+    const { content } = useI18n();
+    return { content };
   },
 };
 </script>
@@ -77,24 +15,24 @@ export default {
     <div class="ed-container">
       <div class="ed-section-grid">
         <div class="ed-margin-col" data-reveal style="--i: 0">
-          <p class="ed-section-num ed-mono">03 — EXPERIENCE</p>
-          <p class="ed-margin-note">
-            Career progression across hands-on engineering, DevOps management, and academic foundations.
-          </p>
+          <p class="ed-section-num ed-mono">{{ content.experience.sectionNum }}</p>
+          <p class="ed-margin-note">{{ content.experience.marginNote }}</p>
         </div>
 
         <div class="ed-exp-content">
           <h2 class="ed-section-title ed-display" data-reveal style="--i: 1">
-            Career &amp; Education
+            {{ content.experience.title }}
           </h2>
 
           <!-- Career ledger -->
           <div class="ed-subgroup">
-            <h3 class="ed-subgroup-label ed-mono" data-reveal>CAREER HISTORY</h3>
+            <h3 class="ed-subgroup-label ed-mono" data-reveal>
+              {{ content.experience.careerHeading }}
+            </h3>
             <ol class="ed-timeline">
               <li
-                v-for="(item, idx) in experiences"
-                :key="`${item.period}-${item.role}`"
+                v-for="(item, idx) in content.experience.items"
+                :key="`${item.period}-${item.org}-${idx}`"
                 class="ed-entry"
                 data-reveal
                 :style="{ '--i': Math.min(idx, 3) }"
@@ -108,7 +46,7 @@ export default {
                 <div class="ed-entry-body">
                   <h4 class="ed-entry-title ed-display">{{ item.role }}</h4>
                   <p class="ed-entry-summary">{{ item.summary }}</p>
-                  <ul class="ed-stack-list" aria-label="Technologies used">
+                  <ul class="ed-stack-list" :aria-label="content.experience.techAria">
                     <li v-for="tech in item.stack" :key="tech" class="ed-stack-tag ed-mono">
                       {{ tech }}
                     </li>
@@ -120,11 +58,13 @@ export default {
 
           <!-- Education ledger -->
           <div class="ed-subgroup ed-subgroup-edu">
-            <h3 class="ed-subgroup-label ed-mono" data-reveal>EDUCATION</h3>
+            <h3 class="ed-subgroup-label ed-mono" data-reveal>
+              {{ content.experience.educationHeading }}
+            </h3>
             <ol class="ed-timeline">
               <li
-                v-for="(edu, idx) in education"
-                :key="edu.degree"
+                v-for="(edu, idx) in content.experience.education"
+                :key="`${edu.period}-${idx}`"
                 class="ed-entry"
                 data-reveal
                 :style="{ '--i': idx }"

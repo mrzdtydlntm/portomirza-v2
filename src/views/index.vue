@@ -1,25 +1,15 @@
 <script>
 import Layout from "../layout/index.vue";
+import { useI18n } from "@/data/i18n";
 
 export default {
   name: "INDEX",
   components: {
     Layout,
   },
-  data() {
-    return {
-      stats: [
-        { value: "6+", label: "Years in production" },
-        { value: "50+", label: "Projects shipped" },
-        { value: "30+", label: "Clients & teams" },
-      ],
-      socials: [
-        { label: "GitHub", href: "https://github.com/mrzdtydlntm" },
-        { label: "GitLab", href: "https://gitlab.com/mrzdtydlntm" },
-        { label: "LinkedIn", href: "https://www.linkedin.com/in/mrzdtydlntm/" },
-        { label: "Instagram", href: "https://www.instagram.com/hoyitsmir/" },
-      ],
-    };
+  setup() {
+    const { content, routes } = useI18n();
+    return { content, routes };
   },
   mounted() {
     document.documentElement.setAttribute("dir", "ltr");
@@ -36,46 +26,44 @@ export default {
           <!-- Left column: positioning, CTAs, stat strip -->
           <div class="ed-hero-copy">
             <p class="ed-kicker ed-mono ed-enter" style="--i: 0">
-              FULLSTACK SOFTWARE ENGINEER · DEVOPS · SYSTEM ENGINEER
+              {{ content.hero.kicker }}
             </p>
 
             <h1 class="ed-hero-title ed-display ed-enter" style="--i: 1">
-              Mirza Aditya Deliantama
+              {{ content.hero.title }}
             </h1>
 
             <p class="ed-hero-sub ed-display ed-enter" style="--i: 2">
-              Building end-to-end web applications, resilient cloud infrastructure, and high-performance systems.
+              {{ content.hero.sub }}
             </p>
 
             <p class="ed-hero-lede ed-enter" style="--i: 3">
-              Over six years shipping full-stack products with Go, Node.js, Next.js, and Vue.js alongside
-              Kubernetes and Terraform infrastructure — from hands-on architecture and performance tuning to leading
-              engineering and security operations.
+              {{ content.hero.lede }}
             </p>
 
             <div class="ed-hero-actions ed-enter" style="--i: 4">
               <a href="#work" class="ed-btn-primary">
-                Explore Selected Work
+                {{ content.hero.ctaPrimary }}
                 <span class="ed-arrow" aria-hidden="true">→</span>
               </a>
               <a
-                href="https://drive.google.com/file/d/1ZiGINIJx16nrwvC33csx8SNSJ_Ofqqj2/view?usp=sharing"
+                :href="routes.external.cv"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="ed-btn-outline"
               >
-                Download CV
+                {{ content.hero.ctaCv }}
                 <span class="ed-arrow ed-arrow-up" aria-hidden="true">↗</span>
               </a>
               <a href="#contact" class="ed-link">
-                Send an Email
+                {{ content.hero.ctaEmail }}
                 <span class="ed-arrow" aria-hidden="true">→</span>
               </a>
             </div>
 
             <!-- T4 Numbered Stat Strip -->
             <dl class="ed-stat-strip ed-enter" style="--i: 5">
-              <div v-for="stat in stats" :key="stat.label" class="ed-stat-item">
+              <div v-for="stat in content.hero.stats" :key="stat.label" class="ed-stat-item">
                 <dt class="ed-stat-label">{{ stat.label }}</dt>
                 <dd class="ed-stat-value ed-display ed-mono">{{ stat.value }}</dd>
               </div>
@@ -88,7 +76,7 @@ export default {
               <div class="ed-portrait-frame">
                 <img
                   src="@/assets/images/mrz-img.png"
-                  alt="Portrait of Mirza Aditya Deliantama"
+                  :alt="content.hero.portraitAlt"
                   width="750"
                   height="751"
                   loading="eager"
@@ -97,7 +85,7 @@ export default {
                 />
               </div>
               <figcaption class="ed-portrait-caption ed-mono">
-                <span>FIG. 01 — ME, MYSELF, AND I</span>
+                <span>{{ content.hero.portraitCaption }}</span>
               </figcaption>
             </figure>
           </div>
@@ -111,77 +99,66 @@ export default {
         <div class="ed-section-grid">
           <!-- Margin label -->
           <div class="ed-margin-col" data-reveal style="--i: 0">
-            <p class="ed-section-num ed-mono">01 — ABOUT</p>
-            <p class="ed-margin-note">
-              BSc Physics, Padjadjaran University. Now engineering full-stack &amp; cloud systems from Bandung.
-            </p>
+            <p class="ed-section-num ed-mono">{{ content.about.sectionNum }}</p>
+            <p class="ed-margin-note">{{ content.about.marginNote }}</p>
           </div>
 
           <!-- Wide editorial body -->
           <div class="ed-about-body" data-reveal style="--i: 1">
             <h2 class="ed-section-title ed-display">
-              Just call me Mirza — a fullstack &amp; DevOps engineer who builds fast systems that stay up.
+              {{ content.about.title }}
             </h2>
 
             <div class="ed-prose">
-              <p>
-                I started in theoretical physics at Padjadjaran University, which trained me to break complex
-                problems into clean, testable models. Over the past 6+ years, I have applied that discipline across
-                the full stack — building scalable APIs in Go and Node.js, crafting responsive interfaces in
-                Next.js and Vue.js, tuning end-to-end performance, and automating deployments with Docker,
-                Kubernetes, and Terraform.
-              </p>
-              <p>
-                Alongside hands-on coding at Xtremax, I have led engineering delivery and infrastructure security as
-                an IT DevOps &amp; Security Manager at IDE Asia and Assistant Vice President of Engineering at
-                PLABS.ID.
+              <p v-for="(para, idx) in content.about.paragraphs" :key="idx">
+                {{ para }}
               </p>
             </div>
 
             <!-- Hairline fact ledger -->
             <dl class="ed-ledger">
               <div class="ed-ledger-row">
-                <dt class="ed-mono">EMAIL</dt>
+                <dt class="ed-mono">{{ content.about.ledger.email }}</dt>
                 <dd>
-                  <a href="mailto:me@mrzdtydlntm.my.id" class="ed-ledger-link ed-focus">
-                    me@mrzdtydlntm.my.id
+                  <a :href="routes.external.emailHref" class="ed-ledger-link ed-focus">
+                    {{ routes.external.email }}
                   </a>
                 </dd>
               </div>
               <div class="ed-ledger-row">
-                <dt class="ed-mono">PHONE</dt>
+                <dt class="ed-mono">{{ content.about.ledger.phone }}</dt>
                 <dd>
-                  <a href="tel:+6281394473670" class="ed-ledger-link ed-focus">
-                    +62 813-9447-3670
+                  <a :href="routes.external.phoneHref" class="ed-ledger-link ed-focus">
+                    {{ routes.external.phoneDisplay }}
                   </a>
                 </dd>
               </div>
               <div class="ed-ledger-row">
-                <dt class="ed-mono">LANGUAGES</dt>
-                <dd>Indonesia · English</dd>
+                <dt class="ed-mono">{{ content.about.ledger.languages }}</dt>
+                <dd>{{ content.about.ledger.languagesValue }}</dd>
               </div>
               <div class="ed-ledger-row">
-                <dt class="ed-mono">INTERESTS</dt>
-                <dd>Tech · Music · Games</dd>
+                <dt class="ed-mono">{{ content.about.ledger.interests }}</dt>
+                <dd>{{ content.about.ledger.interestsValue }}</dd>
               </div>
               <div class="ed-ledger-row">
-                <dt class="ed-mono">MEETING</dt>
+                <dt class="ed-mono">{{ content.about.ledger.meeting }}</dt>
                 <dd>
                   <a
-                    href="https://calendar.app.google/3YD6cLPi4VdLWFYL6"
+                    :href="routes.external.calendar"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="ed-ledger-link ed-focus"
                   >
-                    Book a 30-min call ↗
+                    {{ content.about.ledger.meetingCta }} ↗
                   </a>
                 </dd>
               </div>
               <div class="ed-ledger-row">
-                <dt class="ed-mono">PROFILES</dt>
+                <dt class="ed-mono">{{ content.about.ledger.profiles }}</dt>
                 <dd class="ed-social-list">
                   <a
-                    v-for="social in socials"
+                    v-for="social in routes.socials"
                     :key="social.label"
                     :href="social.href"
                     target="_blank"

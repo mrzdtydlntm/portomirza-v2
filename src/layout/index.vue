@@ -11,6 +11,7 @@ import { onMounted, onUnmounted } from "vue";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useI18n } from "@/data/i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -27,6 +28,7 @@ export default {
     Footer,
   },
   setup() {
+    const { locale, content, setLocale } = useI18n();
     let lenis = null;
     let tickerFn = null;
     let anchorClickHandler = null;
@@ -158,7 +160,11 @@ export default {
       if (scrollEndHandler) document.removeEventListener("scrollend", scrollEndHandler);
     });
 
-    return {};
+    return {
+      locale,
+      content,
+      setLocale,
+    };
   },
 };
 </script>
@@ -174,6 +180,33 @@ export default {
       <Work />
     </main>
     <Footer />
+
+    <!-- Floating bottom-left EN / ID switcher -->
+    <div
+      class="ed-floating-lang ed-mono"
+      role="group"
+      :aria-label="content.navbar.langAria"
+    >
+      <button
+        type="button"
+        class="ed-float-lang-btn ed-focus"
+        :class="{ 'is-active': locale === 'en' }"
+        :aria-pressed="String(locale === 'en')"
+        @click="setLocale('en')"
+      >
+        EN
+      </button>
+      <span class="ed-float-lang-sep" aria-hidden="true">/</span>
+      <button
+        type="button"
+        class="ed-float-lang-btn ed-focus"
+        :class="{ 'is-active': locale === 'id' }"
+        :aria-pressed="String(locale === 'id')"
+        @click="setLocale('id')"
+      >
+        ID
+      </button>
+    </div>
   </div>
 </template>
 
@@ -182,5 +215,54 @@ export default {
   min-height: 100vh;
   background-color: var(--color-paper);
   color: var(--color-ink);
+}
+
+.ed-floating-lang {
+  display: none;
+  position: fixed;
+  left: max(1rem, env(safe-area-inset-left));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 45;
+  align-items: center;
+  background-color: var(--color-paper);
+  border: var(--rule-hair) solid var(--color-rule-strong);
+  border-radius: var(--radius-sharp);
+  padding-inline: 0.25rem;
+  box-shadow: 0 4px 16px rgba(24, 23, 21, 0.08);
+}
+
+@media (min-width: 60rem) {
+  .ed-floating-lang {
+    display: inline-flex;
+  }
+}
+
+.ed-float-lang-btn {
+  min-height: 2.75rem;
+  min-width: 2.35rem;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  background: transparent;
+  border: 0;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  transition: color var(--dur-short) var(--ease-out);
+}
+
+.ed-float-lang-btn:hover {
+  color: var(--color-ink);
+}
+
+.ed-float-lang-btn.is-active {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.ed-float-lang-sep {
+  font-size: 0.72rem;
+  color: var(--color-rule);
+  user-select: none;
 }
 </style>
