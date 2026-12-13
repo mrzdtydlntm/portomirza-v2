@@ -9,9 +9,9 @@ export default {
   data() {
     return {
       stats: [
-        { value: "5+", label: "Years in production" },
-        { value: "40+", label: "Projects shipped" },
-        { value: "25+", label: "Clients & teams" },
+        { value: "6+", label: "Years in production" },
+        { value: "50+", label: "Projects shipped" },
+        { value: "30+", label: "Clients & teams" },
       ],
       socials: [
         { label: "GitHub", href: "https://github.com/mrzdtydlntm" },
@@ -36,7 +36,7 @@ export default {
           <!-- Left column: positioning, CTAs, stat strip -->
           <div class="ed-hero-copy">
             <p class="ed-kicker ed-mono ed-enter" style="--i: 0">
-              SOFTWARE ENGINEER · DEVOPS · EX-AVP OF ENGINEERING
+              FULLSTACK SOFTWARE ENGINEER · DEVOPS · SYSTEM ENGINEER
             </p>
 
             <h1 class="ed-hero-title ed-display ed-enter" style="--i: 1">
@@ -44,12 +44,13 @@ export default {
             </h1>
 
             <p class="ed-hero-sub ed-display ed-enter" style="--i: 2">
-              Building resilient Go &amp; Node backends, Kubernetes infrastructure, and production web systems.
+              Building end-to-end web applications, resilient cloud infrastructure, and high-performance systems.
             </p>
 
             <p class="ed-hero-lede ed-enter" style="--i: 3">
-              Over five years shipping software across startups, enterprises, and government platforms — from
-              hands-on backend and cloud architecture to leading engineering and security operations.
+              Over six years shipping full-stack products with Go, Node.js, Next.js, and Vue.js alongside
+              Kubernetes and Terraform infrastructure — from hands-on architecture and performance tuning to leading
+              engineering and security operations.
             </p>
 
             <div class="ed-hero-actions ed-enter" style="--i: 4">
@@ -96,8 +97,7 @@ export default {
                 />
               </div>
               <figcaption class="ed-portrait-caption ed-mono">
-                <span>FIG. 01 — BANDUNG, ID</span>
-                <span>GO · K8S · TERRAFORM · NEXT.JS</span>
+                <span>FIG. 01 — ME, MYSELF, AND I</span>
               </figcaption>
             </figure>
           </div>
@@ -120,15 +120,16 @@ export default {
           <!-- Wide editorial body -->
           <div class="ed-about-body" data-reveal style="--i: 1">
             <h2 class="ed-section-title ed-display">
-              Just call me Mirza — a backend &amp; DevOps engineer who cares about systems that stay up.
+              Just call me Mirza — a fullstack &amp; DevOps engineer who builds fast systems that stay up.
             </h2>
 
             <div class="ed-prose">
               <p>
                 I started in theoretical physics at Padjadjaran University, which trained me to break complex
-                problems into clean, testable models. Over the past 5+ years, I have applied that discipline to
-                software engineering — building high-throughput APIs in Go and ExpressJS, shipping full-stack web
-                products, and automating deployments with Docker, Kubernetes, and Terraform.
+                problems into clean, testable models. Over the past 6+ years, I have applied that discipline across
+                the full stack — building scalable APIs in Go and Node.js, crafting responsive interfaces in
+                Next.js and Vue.js, tuning end-to-end performance, and automating deployments with Docker,
+                Kubernetes, and Terraform.
               </p>
               <p>
                 Alongside hands-on coding at Xtremax, I have led engineering delivery and infrastructure security as
@@ -341,12 +342,11 @@ export default {
 
 .ed-portrait-caption {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem;
+  justify-content: center;
+  text-align: center;
   margin-top: 0.75rem;
   font-size: 0.7rem;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   color: var(--color-ink-muted);
 }
 

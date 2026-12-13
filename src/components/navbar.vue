@@ -32,7 +32,6 @@ export default {
       <div class="ed-issue-bar ed-mono">
         <span>BANDUNG, INDONESIA</span>
         <span class="ed-issue-center">SOFTWARE FULLSTACK · DEVOPS · SYSTEM ENGINEERING</span>
-        <span>EDITION 2026</span>
       </div>
 
       <!-- Main masthead row -->
