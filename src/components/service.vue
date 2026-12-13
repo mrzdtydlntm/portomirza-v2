@@ -1,78 +1,192 @@
 <script>
 export default {
   name: "SERVICE",
+  data() {
+    return {
+      roles: [
+        {
+          num: "01",
+          title: "Fullstack Engineering",
+          summary:
+            "Building end-to-end web applications — pairing scalable Go and Node.js backends with responsive Next.js and Vue.js frontends. I focus closely on performance across the full stack, from database query tuning and API throughput to fast, reliable client-side rendering.",
+          tags: ["Go", "Node.js", "Next.js", "Vue.js", "Performance"],
+        },
+        {
+          num: "02",
+          title: "DevOps & Cloud Infrastructure",
+          summary:
+            "Automating reliable delivery pipelines and cloud environments — from NGINX and Docker containers to Kubernetes orchestration, Terraform IaC, and security-first operations.",
+          tags: ["Docker", "Kubernetes", "Terraform", "CI/CD & Security"],
+        },
+        {
+          num: "03",
+          title: "System Analysis & Leadership",
+          summary:
+            "Translating business goals into clear architectural blueprints, choosing pragmatic tech stacks, balancing cloud infrastructure budgets, and guiding engineering teams to ship.",
+          tags: ["System Architecture", "Tech Stack", "Cost Optimization", "Team Delivery"],
+        },
+      ],
+    };
+  },
 };
 </script>
 
 <template>
-  <!-- service section -->
-  <!-- Start Services -->
-  <section class="py-16 md:py-24 bg-dark text-white dark:bg-gradient-liner dark:from-white/[4%] dark:to-transparent"
-    id="services">
-    <div class="container">
-      <div class="grid grid-cols-1" data-aos="fade-up" data-aos-duration="1000">
-        <div class="text-center">
-          <div class="inline-block">
-            <p
-              class="bg-purple text-white text-sm font-semibold py-3 px-5 uppercase rounded-full flex items-center gap-2.5">
-              <span>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path
-                    d="M4.33454 9.58362C5.35965 9.83993 6.16007 10.6403 6.41638 11.6655L7.37875 15.5149C7.45002 15.8 7.70616 16 8 16C8.29384 16 8.54998 15.8 8.62125 15.5149L9.58362 11.6655C9.83993 10.6403 10.6403 9.83993 11.6655 9.58362L15.5149 8.62125C15.8 8.54998 16 8.29384 16 8C16 7.70616 15.8 7.45002 15.5149 7.37875L11.6655 6.41638C10.6403 6.16007 9.83993 5.35965 9.58362 4.33454L8.62125 0.485071C8.54998 0.199992 8.29384 0 8 0C7.70616 0 7.45002 0.199991 7.37875 0.485071L6.41638 4.33454C6.16007 5.35965 5.35965 6.16007 4.33454 6.41638L0.485071 7.37875C0.199992 7.45002 0 7.70616 0 8C0 8.29384 0.199991 8.54998 0.485071 8.62125L4.33454 9.58362Z"
-                    fill="currentColor" />
-                </svg>
-              </span>
-              Tech Role
-            </p>
-          </div>
-          <h2 class="font-semibold text-[26px]/normal mt-7">The Role I'm Working On</h2>
-          <p class="mt-5 text-gray max-w-[708px] mx-auto">
-            We craft a digital things, web application or any tech architecture.
+  <section id="services" tabindex="-1" class="ed-roles">
+    <div class="ed-container">
+      <div class="ed-section-grid">
+        <div class="ed-margin-col" data-reveal style="--i: 0">
+          <p class="ed-section-num ed-mono">02 — ROLES</p>
+          <p class="ed-margin-note">
+            Three disciplines I move between across hands-on builds and team leadership.
           </p>
         </div>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mt-14 gap-7">
-        <div class="border-2 border-gray/[12%] p-7 space-y-5 bg-gradient-liner from-white/[4%] to-transparent"
-          data-aos="fade-up" data-aos-duration="1000">
-          <div>
-            <img loading="lazy" src="@/assets/images/services-1.svg" alt="Backend Developer Icon" />
-          </div>
-          <h3 class="text-xl font-semibold">Backend Developer</h3>
-          <p class="text-gray">
-            Developing robust application logic is essential to ensure seamless user experiences. I specialize in
-            backend development, leveraging expertise in programming languages such as Go and ExpressJS to build
-            efficient and scalable application logic. Additionally, I focus on optimizing database queries to ensure
-            high availability and performance, enabling the application to handle increasing data volumes effectively.
-          </p>
-        </div>
-        <div class="border-2 border-gray/[12%] p-7 space-y-5 bg-gradient-liner from-white/[4%] to-transparent"
-          data-aos="fade-up" data-aos-duration="1000">
-          <div>
-            <img loading="lazy" src="@/assets/images/services-2.svg" alt="DevOps Engineer Icon" />
-          </div>
-          <h3 class="text-xl font-semibold">DevOps Engineer</h3>
-          <p class="text-gray">
-            Ensuring applications are deployed effectively is critical for user accessibility. My expertise includes
-            various deployment strategies, ranging from traditional setups with NGINX to containerized solutions using
-            Docker, as well as advanced orchestration with Kubernetes and infrastructure automation using Terraform.
-          </p>
-        </div>
-        <div class="border-2 border-gray/[12%] p-7 space-y-5 bg-gradient-liner from-white/[4%] to-transparent"
-          data-aos="fade-up" data-aos-duration="1000">
-          <div>
-            <img loading="lazy" src="@/assets/images/services-3.svg" alt="System Analyst Icon" />
-          </div>
-          <h3 class="text-xl font-semibold">System Analyst</h3>
-          <p class="text-gray">
-            Effective application development begins with meticulous planning. I often focus on designing system
-            architectures, managing infrastructure, and selecting appropriate technology stacks. These processes are
-            documented visually to provide a clear roadmap for future application requirements. Additionally, I
-            carefully consider designing the infrastructure based on budget constraints to ensure it delivers optimal
-            value while keeping billing costs reasonable.
-          </p>
+
+        <div class="ed-roles-content">
+          <h2 class="ed-section-title ed-display" data-reveal style="--i: 1">
+            Where I add the most leverage in a team.
+          </h2>
+
+          <ol class="ed-role-list">
+            <li
+              v-for="(role, idx) in roles"
+              :key="role.num"
+              class="ed-role-row"
+              data-reveal
+              :style="{ '--i': idx }"
+            >
+              <div class="ed-role-head">
+                <span class="ed-role-num ed-mono">{{ role.num }}</span>
+                <h3 class="ed-role-title ed-display">{{ role.title }}</h3>
+              </div>
+
+              <div class="ed-role-detail">
+                <p class="ed-role-summary">{{ role.summary }}</p>
+                <ul class="ed-tag-list" aria-label="Focus areas">
+                  <li v-for="tag in role.tags" :key="tag" class="ed-tag ed-mono">
+                    {{ tag }}
+                  </li>
+                </ul>
+              </div>
+            </li>
+          </ol>
         </div>
       </div>
     </div>
   </section>
-  <!-- End Services -->
 </template>
+
+<style scoped>
+.ed-roles {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  background-color: var(--color-paper-2);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.ed-margin-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ed-section-num {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+}
+
+.ed-margin-note {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+}
+
+.ed-roles-content {
+  min-width: 0;
+}
+
+.ed-section-title {
+  margin: 0;
+  font-size: clamp(1.65rem, 3vw, 2.45rem);
+  font-weight: 500;
+  line-height: 1.18;
+  color: var(--color-ink);
+  max-width: 24ch;
+}
+
+.ed-role-list {
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  border-top: var(--rule-hair) solid var(--color-rule-strong);
+}
+
+.ed-role-row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 1.5rem 2.5rem;
+  padding-block: 1.75rem;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  align-items: start;
+}
+
+@media (max-width: 48rem) {
+  .ed-role-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+}
+
+.ed-role-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.ed-role-num {
+  font-size: 0.75rem;
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.ed-role-title {
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-ink);
+}
+
+.ed-role-detail {
+  min-width: 0;
+}
+
+.ed-role-summary {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--color-ink-muted);
+}
+
+.ed-tag-list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.ed-tag {
+  font-size: 0.72rem;
+  padding: 0.25rem 0.6rem;
+  border: var(--rule-hair) solid var(--color-rule);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  border-radius: var(--radius-sharp);
+}
+</style>
