@@ -70,6 +70,15 @@
     </noscript>
     <div id="app"></div>
     <!-- built files will be auto injected -->
-    <script src="https://saidloop.com/w.js" data-key="pk_caa027e9-8749-4fc3-b515-c923024510d9" data-api="https://api.saidloop.com" async></script>
+    <script>
+      if (window.matchMedia("(min-width: 768px)").matches) {
+        var s = document.createElement("script");
+        s.src = "https://saidloop.com/w.js";
+        s.dataset.key = "pk_caa027e9-8749-4fc3-b515-c923024510d9";
+        s.dataset.api = "https://api.saidloop.com";
+        s.async = true;
+        document.body.appendChild(s);
+      }
+    </script>
   </body>
 </html>

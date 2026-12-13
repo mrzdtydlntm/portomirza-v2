@@ -1,663 +1,799 @@
 <script>
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
 export default {
-  name: "CONTACT",
+  name: "WORK",
+  data() {
+    return {
+      activeFilter: "all",
+      activeIndex: 0,
+      filters: [
+        { id: "all", label: "All Work" },
+        { id: "product", label: "Product & SaaS" },
+        { id: "enterprise", label: "Gov & Enterprise" },
+        { id: "iot", label: "IoT & Data" },
+      ],
+      projects: [
+        {
+          id: "rallyrank",
+          category: "product",
+          kind: "Sport & Gamification Platform",
+          title: "RallyRank",
+          summary:
+            "All-in-one community and club management platform for Padel tennis — streamlining member registration, automated matchmaking, tournaments, real-time scoreboards, and active rankings.",
+          stack: ["Next.js", "Go"],
+          href: "https://www.rallyrank.id",
+          cta: "Visit Project",
+          image: require("@/assets/images/work/rallyrank.png"),
+        },
+        {
+          id: "faxtor-assessment",
+          category: "product",
+          kind: "Psychology Assessment Platform",
+          title: "Faxtor Online Assessment",
+          summary:
+            "Psychological testing platform measuring cognitive, behavioral, and habitual profiles for candidates — used by 1,000+ participants across Indonesian enterprises.",
+          stack: ["Next.js", "Go", "Kubernetes"],
+          href: "https://carrol-dash.online-assessment.co.id",
+          cta: "Visit Project",
+          image: require("@/assets/images/work/carrol.png"),
+        },
+        {
+          id: "katahukum",
+          category: "product",
+          kind: "Legal Tech Platform",
+          title: "KataHukum",
+          summary:
+            "Legal information platform indexing Indonesian statutes and articles with a typo-tolerant, text-similarity search engine so users locate relevant regulations fast.",
+          stack: ["Next.js", "Go", "Kubernetes"],
+          href: "https://katahukum.id",
+          cta: "Visit Project",
+          image: require("@/assets/images/work/katahukum.png"),
+        },
+        {
+          id: "eclip",
+          category: "enterprise",
+          kind: "Media Monitoring & Sentiment WebApp",
+          title: "E-Clip (West Java Gov)",
+          summary:
+            "Centralized news-clipping and sentiment monitoring platform helping West Java government officials track and analyze public media coverage.",
+          stack: ["Next.js", "Go"],
+          href: "https://eclip.jabarprov.go.id",
+          cta: "Visit Project",
+          image: require("@/assets/images/work/eclip.png"),
+        },
+        {
+          id: "atr-bpn",
+          category: "enterprise",
+          kind: "3D Geospatial Web Map",
+          title: "ATR/BPN Geospatial Map",
+          summary:
+            "Interactive spatial web application built on Bing Maps for measuring distances, areas, land parcels, and 3D building assets.",
+          stack: ["React", "ExpressJS"],
+          href: "https://bhumi.atrbpn.go.id/peta",
+          cta: "Visit Project",
+          image: require("@/assets/images/work/jica.png"),
+        },
+        {
+          id: "emx",
+          category: "product",
+          kind: "Employee Engagement Platform",
+          title: "Employee Experience (EMX)",
+          summary:
+            "Chat-driven employee assessment and feedback platform that scores responses and tracks team engagement and performance trends over time.",
+          stack: ["Next.js", "Go"],
+          href: "https://app.employee-experience.id",
+          cta: "Visit Project",
+          image: require("@/assets/images/work/emx.png"),
+        },
+        {
+          id: "spiffify",
+          category: "product",
+          kind: "Wardrobe & Outfit Planner",
+          title: "Spiffify",
+          summary:
+            "Wardrobe catalog and outfit-suggestion app allowing users to annotate individual clothing items and curate daily looks effortlessly.",
+          stack: ["Vue.js", "ExpressJS", "Flutter"],
+          href: "https://play.google.com/store/apps/details?id=app.spiffify.spiffify_app&hl=en",
+          cta: "View on Play Store",
+          image: require("@/assets/images/work/spiffify.png"),
+        },
+        {
+          id: "icdr",
+          category: "enterprise",
+          kind: "Research Organization Portal",
+          title: "Indonesian Center for Drugs Research",
+          summary:
+            "Public portal for ICDR presenting pharmaceutical regulatory research alongside embedded interactive Tableau visualizations.",
+          stack: ["Next.js", "Go"],
+          href: "https://icdr.or.id",
+          cta: "Visit Project",
+          image: require("@/assets/images/work/icdr.png"),
+        },
+        {
+          id: "avivid",
+          category: "enterprise",
+          kind: "MarTech Web Platform",
+          title: "AviviD.ai",
+          summary:
+            "International web platform for a Taiwan-based MarTech company delivering customer-behavior analytics to enterprise clients.",
+          stack: ["Next.js", "Node.js", "Strapi"],
+          href: "https://global.avividai.com/en",
+          cta: "Visit Project",
+          image: require("@/assets/images/work/avivid.png"),
+        },
+        {
+          id: "crystalsea",
+          category: "product",
+          kind: "E-Commerce WebApp",
+          title: "Crystal of The Sea",
+          summary:
+            "Storefront and transaction web application for a Singapore-based healthy food brand specializing in anchovy and natural food products.",
+          stack: ["Next.js", "Vue.js", "ExpressJS"],
+          href: "https://crystalsea.sg",
+          cta: "Visit Project",
+          image: require("@/assets/images/work/crystalsea.png"),
+        },
+        {
+          id: "singgalang",
+          category: "enterprise",
+          kind: "Precious Goods Inventory",
+          title: "Singgalang Inventory",
+          summary:
+            "Barcode-enabled inventory management system tailored for gold and diamond retailers to maintain accurate, auditable stock records.",
+          stack: ["Vue.js", "Laravel", "Go"],
+          href: "https://infinity88.id",
+          cta: "Visit Project",
+          image: require("@/assets/images/work/singgalang.png"),
+        },
+        {
+          id: "faxtor-profile",
+          category: "enterprise",
+          kind: "Corporate Web Portal",
+          title: "Faxtor Indonesia",
+          summary:
+            "Company profile and psychological-instrument showcase detailing Faxtor's assessment catalog and practitioner directory.",
+          stack: ["Next.js", "Go"],
+          href: "https://faxtor.co.id",
+          cta: "Visit Project",
+          image: require("@/assets/images/work/faxtor.png"),
+        },
+        {
+          id: "mastermine",
+          category: "iot",
+          kind: "IoT Telemetry & Control",
+          title: "Mastermine",
+          summary:
+            "Real-time microcontroller telemetry dashboard enabling operators to stream sensor data via Kafka and trigger remote actuators from the web.",
+          stack: ["Nuxt.js", "Go", "Apache Kafka"],
+          href: "",
+          cta: "",
+          image: require("@/assets/images/work/mastermine.png"),
+        },
+        {
+          id: "mqtt-ubs",
+          category: "iot",
+          kind: "IoT Monitoring WebApp",
+          title: "POC MQTT UBS",
+          summary:
+            "Real-time device fleet monitoring interface powered by an MQTT Paho broker for tracking connected hardware status.",
+          stack: ["Nuxt.js", "Go", "MQTT"],
+          href: "",
+          cta: "",
+          image: require("@/assets/images/work/ubs.png"),
+        },
+        {
+          id: "teraa",
+          category: "iot",
+          kind: "Instrument Measurement WebApp",
+          title: "Teraa",
+          summary:
+            "Environmental and laboratory measurement platform recording instrument parameters such as pH and wastewater telemetry.",
+          stack: ["Nuxt.js", "Go"],
+          href: "",
+          cta: "",
+          image: require("@/assets/images/work/teraa.png"),
+        },
+        {
+          id: "kifisika",
+          category: "enterprise",
+          kind: "Academic Backoffice System",
+          title: "Aplikasi Penilaian Dosen",
+          summary:
+            "Backoffice evaluation portal for the Physics Department at Padjadjaran University tracking lecturer Scopus journal publications.",
+          stack: ["Python", "Django", "HTML/CSS/JS"],
+          href: "",
+          cta: "",
+          image: require("@/assets/images/work/kifisika.png"),
+        },
+      ],
+    };
+  },
+  computed: {
+    filteredProjects() {
+      if (this.activeFilter === "all") return this.projects;
+      return this.projects.filter((p) => p.category === this.activeFilter);
+    },
+    formattedTotal() {
+      return String(this.filteredProjects.length).padStart(2, "0");
+    },
+    formattedCurrent() {
+      return String(Math.min(this.activeIndex + 1, this.filteredProjects.length)).padStart(2, "0");
+    },
+  },
+  mounted() {
+    this._mm = null;
+    this.$nextTick(() => {
+      this.setupHorizontalScroll();
+    });
+  },
+  beforeUnmount() {
+    if (this._mm) {
+      this._mm.revert();
+      this._mm = null;
+    }
+  },
+  methods: {
+    countFor(id) {
+      if (id === "all") return this.projects.length;
+      return this.projects.filter((p) => p.category === id).length;
+    },
+    formatIndex(idx) {
+      return String(idx + 1).padStart(2, "0");
+    },
+    setProgressVisual(progress) {
+      if (this.$refs.progressFill) {
+        this.$refs.progressFill.style.transform = `scaleX(${Math.max(0.06, progress)})`;
+      }
+    },
+    async setFilter(id) {
+      if (this.activeFilter === id) return;
+      this.activeFilter = id;
+      this.activeIndex = 0;
+      this.setProgressVisual(0);
+
+      if (this._mm) {
+        this._mm.revert();
+        this._mm = null;
+      }
+
+      await this.$nextTick();
+
+      if (this.$refs.viewport) {
+        this.$refs.viewport.scrollLeft = 0;
+      }
+      if (this.$refs.track) {
+        gsap.set(this.$refs.track, { clearProps: "x" });
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!prefersReduced) {
+          const cards = this.$refs.track.querySelectorAll(".ed-hcard");
+          if (cards.length) {
+            gsap.fromTo(
+              cards,
+              { opacity: 0, y: 16 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.48,
+                stagger: 0.045,
+                ease: "power3.out",
+                clearProps: "transform,opacity",
+              }
+            );
+          }
+        }
+      }
+
+      this.setupHorizontalScroll();
+      ScrollTrigger.refresh();
+    },
+    setupHorizontalScroll() {
+      const stage = this.$refs.pinStage;
+      const viewport = this.$refs.viewport;
+      const track = this.$refs.track;
+      if (!stage || !viewport || !track) return;
+
+      this._mm = gsap.matchMedia();
+
+      this._mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const getScrollAmount = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
+        if (getScrollAmount() <= 4) {
+          this.setProgressVisual(1);
+          return;
+        }
+
+        const total = this.filteredProjects.length;
+        const isMobile = window.matchMedia("(max-width: 767px)").matches;
+        const getPinStart = () => {
+          const nav = document.getElementById("navbar");
+          const navH = nav ? Math.ceil(nav.getBoundingClientRect().height) : 72;
+          return `top ${navH}px`;
+        };
+        this.setProgressVisual(0);
+
+        gsap.to(track, {
+          x: () => -getScrollAmount(),
+          ease: "none",
+          scrollTrigger: {
+            trigger: stage,
+            start: getPinStart,
+            end: () => `+=${getScrollAmount()}`,
+            pin: true,
+            scrub: isMobile ? 0.65 : 1,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              this.setProgressVisual(self.progress);
+              const nextIdx = Math.min(total - 1, Math.floor(self.progress * total));
+              if (nextIdx !== this.activeIndex) {
+                this.activeIndex = nextIdx;
+              }
+            },
+          },
+        });
+      });
+    },
+  },
 };
 </script>
 
 <template>
-  <!-- Start Work -->
-  <section class="py-16 md:py-24" id="work">
-    <div class="container">
-      <div class="grid grid-cols-1" data-aos="fade-up" data-aos-duration="1000">
-        <div class="text-center">
-          <div class="inline-block">
-            <p
-              class="bg-purple text-white text-sm font-semibold py-3 px-5 uppercase rounded-full flex items-center gap-2.5">
-              <span>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path
-                    d="M4.33454 9.58362C5.35965 9.83993 6.16007 10.6403 6.41638 11.6655L7.37875 15.5149C7.45002 15.8 7.70616 16 8 16C8.29384 16 8.54998 15.8 8.62125 15.5149L9.58362 11.6655C9.83993 10.6403 10.6403 9.83993 11.6655 9.58362L15.5149 8.62125C15.8 8.54998 16 8.29384 16 8C16 7.70616 15.8 7.45002 15.5149 7.37875L11.6655 6.41638C10.6403 6.16007 9.83993 5.35965 9.58362 4.33454L8.62125 0.485071C8.54998 0.199992 8.29384 0 8 0C7.70616 0 7.45002 0.199991 7.37875 0.485071L6.41638 4.33454C6.16007 5.35965 5.35965 6.16007 4.33454 6.41638L0.485071 7.37875C0.199992 7.45002 0 7.70616 0 8C0 8.29384 0.199991 8.54998 0.485071 8.62125L4.33454 9.58362Z"
-                    fill="currentColor"></path>
-                </svg>
-              </span>
-              Selected work
-            </p>
+  <section id="work" tabindex="-1" class="ed-work">
+    <div ref="pinStage" class="ed-work-stage">
+      <!-- Editorial header + filter bar + horizontal scroll progress -->
+      <div class="ed-container">
+        <div class="ed-work-top">
+          <div class="ed-work-heading">
+            <p class="ed-section-num ed-mono">05 — SELECTED WORK</p>
+            <h2 class="ed-section-title ed-display">Selected Projects</h2>
           </div>
-          <h2 class="font-semibold text-[26px]/normal mt-7">Showcasing My Remarkable Projects</h2>
-          <p class="mt-5 text-gray max-w-[708px] mx-auto">Showcase all the project that i've done</p>
+
+          <div class="ed-work-controls">
+            <div class="ed-filters" role="group" aria-label="Filter projects by category">
+              <button
+                v-for="f in filters"
+                :key="f.id"
+                type="button"
+                class="ed-filter-btn ed-mono ed-focus"
+                :class="{ 'is-active': activeFilter === f.id }"
+                :aria-pressed="String(activeFilter === f.id)"
+                @click="setFilter(f.id)"
+              >
+                {{ f.label }} ({{ countFor(f.id) }})
+              </button>
+            </div>
+
+            <div class="ed-progress-bar-wrap" aria-hidden="true">
+              <span class="ed-progress-count ed-mono">
+                {{ formattedCurrent }} / {{ formattedTotal }}
+              </span>
+              <span class="ed-progress-track">
+                <span
+                  ref="progressFill"
+                  class="ed-progress-fill"
+                  style="transform: scaleX(0.06)"
+                ></span>
+              </span>
+              <span class="ed-scroll-cue ed-mono">SCROLL →</span>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="grid grid-cols-1 mt-14 gap-7">
-        <div class="flex flex-wrap lg:flex-nowrap items-stretch border-2 border-gray/20 dark:border-white/[12%]"
-          data-aos="fade-up" data-aos-duration="1000">
-          <div class="order-2 p-10 md:p-12 lg:flex-1 lg:order-1">
-            <p class="text-[#453DB1] text-[22px] font-bold">Sport and Gamification App</p>
-            <a href="https://icdr.or.id" target="_blank"
-              class="font-bold text-2xl/normal md:text-3xl/normal lg:text-[40px]/normal inline-block mt-5">
-              RallyRank
-            </a>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">
-              RallyRank is an all-in-one community and management platform designed for Padel tennis clubs and players.
-              It streamlines club operations, simplifies member registration, automates matchmaking, and organizes
-              tournaments, while keeping players engaged with real-time scoreboards, active rankings, and standings.
-            </p>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">Tech Stack: Next JS (Frontend), Golang (Backend)</p>
-            <div class="flex items-center gap-4 mt-5 md:mt-8">
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img src="@/assets/images/tech/next.svg" alt="" loading="lazy" />
-              </div>
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img src="@/assets/images/tech/go.svg" alt="" loading="lazy" />
-              </div>
-            </div>
-            <div class="inline-block mt-8">
-              <a href="https://www.rallyrank.id" target="_blank"
-                class="flex items-center gap-2.5 py-3.5 text-sm font-semibold px-5 border-2 border-dark duration-300 hover:bg-dark hover:text-white dark:border-white/[14%] dark:hover:bg-white dark:hover:text-dark">
-                View Project
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M14.0035 7.4083L5.41176 16L4 14.5882L12.5917 5.99654H5.01905V4H16V14.981H14.0035V7.4083Z"
-                    fill="currentColor" />
-                </svg>
-              </a>
-            </div>
-          </div>
-          <div class="xl:max-w-[670px] lg:max-w-[400px] w-full lg:order-2 order-1">
-            <div class="relative w-full h-full bg-gray-100 flex items-center justify-center">
-              <img loading="lazy" src="@/assets/images/work/rallyrank.png"
-                class="max-w-full max-h-full object-contain p-6" alt="" />
-            </div>
-          </div>
-        </div>
-        <div class="flex flex-wrap lg:flex-nowrap items-stretch border-2 border-gray/20 dark:border-white/[12%]"
-          data-aos="fade-up" data-aos-duration="1000">
-          <div class="order-2 p-10 md:p-12 lg:flex-1 lg:order-1">
-            <p class="text-[#453DB1] text-[22px] font-bold">Company Profile Website</p>
-            <a href="https://icdr.or.id" target="_blank"
-              class="font-bold text-2xl/normal md:text-3xl/normal lg:text-[40px]/normal inline-block mt-5">
-              The Indonesian Center for Drugs Research
-            </a>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">
-              The Indonesian Center for Drugs Research (ICDR) is an organization that conducts research on medicines and
-              harmonizes them with existing regulations. This app displays the information needed to learn more about
-              ICDR, and can embed a public tableau to display their research results in the form of graphs and charts.
-            </p>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">Tech Stack: Next JS (Frontend), Golang (Backend)</p>
-            <div class="flex items-center gap-4 mt-5 md:mt-8">
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img src="@/assets/images/tech/next.svg" alt="" loading="lazy" />
-              </div>
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img src="@/assets/images/tech/go.svg" alt="" loading="lazy" />
+
+      <!-- Horizontal scroll viewport & track -->
+      <div ref="viewport" class="ed-hscroll-viewport">
+        <ol ref="track" class="ed-hscroll-track">
+          <li
+            v-for="(project, idx) in filteredProjects"
+            :key="project.id"
+            class="ed-hcard"
+          >
+            <figure class="ed-hcard-media">
+              <span class="ed-hcard-num ed-mono">{{ formatIndex(idx) }}</span>
+              <img
+                :src="project.image"
+                :alt="`${project.title} application preview`"
+                loading="lazy"
+                class="ed-hcard-img"
+              />
+            </figure>
+
+            <div class="ed-hcard-body">
+              <p class="ed-hcard-kind ed-mono">{{ project.kind }}</p>
+
+              <h3 class="ed-hcard-title ed-display">
+                <a
+                  v-if="project.href"
+                  :href="project.href"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="ed-hcard-title-link ed-focus"
+                >
+                  {{ project.title }}
+                </a>
+                <span v-else>{{ project.title }}</span>
+              </h3>
+
+              <p class="ed-hcard-summary">{{ project.summary }}</p>
+
+              <div class="ed-hcard-foot">
+                <ul class="ed-hcard-stack" aria-label="Tech stack">
+                  <li v-for="tech in project.stack" :key="tech" class="ed-stack-pill ed-mono">
+                    {{ tech }}
+                  </li>
+                </ul>
+
+                <div class="ed-hcard-action">
+                  <a
+                    v-if="project.href"
+                    :href="project.href"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="ed-link"
+                  >
+                    {{ project.cta }}
+                    <span class="ed-arrow ed-arrow-up" aria-hidden="true">↗</span>
+                  </a>
+                  <span v-else class="ed-private-note ed-mono">
+                    Internal / Private
+                  </span>
+                </div>
               </div>
             </div>
-            <div class="inline-block mt-8">
-              <a href="https://icdr.or.id" target="_blank"
-                class="flex items-center gap-2.5 py-3.5 text-sm font-semibold px-5 border-2 border-dark duration-300 hover:bg-dark hover:text-white dark:border-white/[14%] dark:hover:bg-white dark:hover:text-dark">
-                View Project
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M14.0035 7.4083L5.41176 16L4 14.5882L12.5917 5.99654H5.01905V4H16V14.981H14.0035V7.4083Z"
-                    fill="currentColor" />
-                </svg>
-              </a>
-            </div>
-          </div>
-          <div class="xl:max-w-[670px] lg:max-w-[400px] w-full lg:order-2 order-1">
-            <div class="relative w-full h-full bg-gray-100 flex items-center justify-center">
-              <img loading="lazy" src="@/assets/images/work/icdr.png" class="max-w-full max-h-full object-contain p-6"
-                alt="" />
-            </div>
-          </div>
-        </div>
-        <div class="flex flex-wrap lg:flex-nowrap items-stretch border-2 border-gray/20 dark:border-white/[12%]"
-          data-aos="fade-up" data-aos-duration="1000">
-          <div class="order-2 p-10 md:p-12 lg:flex-1 lg:order-1">
-            <p class="text-[#453DB1] text-[22px] font-bold">Company Profile Website</p>
-            <a href="https://global.avividai.com/en" target="_blank"
-              class="font-bold text-2xl/normal md:text-3xl/normal lg:text-[40px]/normal inline-block mt-5">
-              AviviD.ai
-            </a>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">
-              AviviD.ai is a MarTech company in Taiwan that provides a platform for companies to analyze their
-              customers' behavior. This application is used by many companies in Taiwan to analyze their customers'
-              behavior and make decisions based on the data they get.
-            </p>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">Tech Stack: Next JS (Frontend), Golang (Backend)</p>
-            <div class="flex items-center gap-4 mt-5 md:mt-8">
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img loading="lazy" src="@/assets/images/tech/next.svg" alt="" />
-              </div>
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img loading="lazy" src="@/assets/images/tech/node.svg" alt="" />
-              </div>
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img loading="lazy" src="@/assets/images/tech/strapi.svg" alt="" />
-              </div>
-            </div>
-            <div class="inline-block mt-8">
-              <a href="https://global.avividai.com/en" target="_blank"
-                class="flex items-center gap-2.5 py-3.5 text-sm font-semibold px-5 border-2 border-dark duration-300 hover:bg-dark hover:text-white dark:border-white/[14%] dark:hover:bg-white dark:hover:text-dark">
-                View Project
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M14.0035 7.4083L5.41176 16L4 14.5882L12.5917 5.99654H5.01905V4H16V14.981H14.0035V7.4083Z"
-                    fill="currentColor" />
-                </svg>
-              </a>
-            </div>
-          </div>
-          <div class="xl:max-w-[670px] lg:max-w-[400px] w-full lg:order-2 order-1">
-            <div class="relative w-full h-full bg-gray-100 flex items-center justify-center">
-              <img loading="lazy" src="@/assets/images/work/avivid.png" class="max-w-full max-h-full object-contain p-6"
-                alt="" />
-            </div>
-          </div>
-        </div>
-        <div class="flex flex-wrap lg:flex-nowrap items-stretch border-2 border-gray/20 dark:border-white/[12%]"
-          data-aos="fade-up" data-aos-duration="1000">
-          <div class="order-2 p-10 md:p-12 lg:flex-1 lg:order-1">
-            <p class="text-[#453DB1] text-[22px] font-bold">Psychology Test Application</p>
-            <a href="https://carrol-dash.online-assessment.co.id" target="_blank"
-              class="font-bold text-2xl/normal md:text-3xl/normal lg:text-[40px]/normal inline-block mt-5">
-              Faxtor Online Assessment
-            </a>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">
-              Faxtor Online Assessment is a test application to determine a person's psychological state. We can see the
-              cognitive, behavioral and habitual levels of the candidate taking the test. This application has been used
-              by more than 1000 people from many companies in Indonesia.
-            </p>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">
-              Tech Stack: Next JS (Frontend), Golang (Backend), Kubernetes (DevOps)
-            </p>
-            <div class="flex items-center gap-4 mt-5 md:mt-8">
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img src="@/assets/images/tech/next.svg" alt="" loading="lazy" />
-              </div>
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img src="@/assets/images/tech/go.svg" alt="" loading="lazy" />
-              </div>
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img loading="lazy" src="@/assets/images/tech/kubernetes.svg" alt="" />
-              </div>
-            </div>
-            <div class="inline-block mt-8">
-              <a href="https://carrol-dash.online-assessment.co.id" target="_blank"
-                class="flex items-center gap-2.5 py-3.5 text-sm font-semibold px-5 border-2 border-dark duration-300 hover:bg-dark hover:text-white dark:border-white/[14%] dark:hover:bg-white dark:hover:text-dark">
-                View Project
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M14.0035 7.4083L5.41176 16L4 14.5882L12.5917 5.99654H5.01905V4H16V14.981H14.0035V7.4083Z"
-                    fill="currentColor" />
-                </svg>
-              </a>
-            </div>
-          </div>
-          <div class="xl:max-w-[670px] lg:max-w-[400px] w-full lg:order-2 order-1">
-            <div class="relative w-full h-full bg-gray-100 flex items-center justify-center">
-              <img loading="lazy" src="@/assets/images/work/carrol.png" class="max-w-full max-h-full object-contain p-6"
-                alt="" />
-            </div>
-          </div>
-        </div>
-        <div class="flex flex-wrap lg:flex-nowrap items-stretch border-2 border-gray/20 dark:border-white/[12%]"
-          data-aos="fade-up" data-aos-duration="1000">
-          <div class="order-2 p-10 md:p-12 lg:flex-1 lg:order-1">
-            <p class="text-[#453DB1] text-[22px] font-bold">Company Profile Website</p>
-            <a href="https://katahukum.id" target="_blank"
-              class="font-bold text-2xl/normal md:text-3xl/normal lg:text-[40px]/normal inline-block mt-5">
-              KataHukum
-            </a>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">
-              KataHukum is a legal technology platform designed to simplify access to legal information and services.
-              The application presents a comprehensive collection of legal articles, making it easier for users to find
-              and understand relevant laws.
-              It features a user-friendly search engine that accommodates typos and leverages text similarity to help
-              users locate articles by title efficiently.
-            </p>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">
-              Tech Stack: Next JS (Frontend), Golang (Backend), Kubernetes (DevOps)
-            </p>
-            <div class="flex items-center gap-4 mt-5 md:mt-8">
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img src="@/assets/images/tech/next.svg" alt="" loading="lazy" />
-              </div>
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img src="@/assets/images/tech/go.svg" alt="" loading="lazy" />
-              </div>
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img loading="lazy" src="@/assets/images/tech/kubernetes.svg" alt="" />
-              </div>
-            </div>
-            <div class="inline-block mt-8">
-              <a href="https://katahukum.id" target="_blank"
-                class="flex items-center gap-2.5 py-3.5 text-sm font-semibold px-5 border-2 border-dark duration-300 hover:bg-dark hover:text-white dark:border-white/[14%] dark:hover:bg-white dark:hover:text-dark">
-                View Project
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M14.0035 7.4083L5.41176 16L4 14.5882L12.5917 5.99654H5.01905V4H16V14.981H14.0035V7.4083Z"
-                    fill="currentColor" />
-                </svg>
-              </a>
-            </div>
-          </div>
-          <div class="xl:max-w-[670px] lg:max-w-[400px] w-full lg:order-2 order-1">
-            <div class="relative w-full h-full bg-gray-100 flex items-center justify-center">
-              <img loading="lazy" src="@/assets/images/work/katahukum.png"
-                class="max-w-full max-h-full object-contain p-6" alt="" />
-            </div>
-          </div>
-        </div>
-        <div class="flex flex-wrap lg:flex-nowrap items-stretch border-2 border-gray/20 dark:border-white/[12%]"
-          data-aos="fade-up" data-aos-duration="1000">
-          <div class="order-2 p-10 md:p-12 lg:flex-1 lg:order-1">
-            <p class="text-[#453DB1] text-[22px] font-bold">News Clipping and Sentiment Analysis WebApp</p>
-            <a href="https://eclip.jabarprov.go.id" target="_blank"
-              class="font-bold text-2xl/normal md:text-3xl/normal lg:text-[40px]/normal inline-block mt-5">
-              E-Clip
-            </a>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">
-              This application streamlines the process of clipping news articles relevant to the government's
-              activities. By utilizing e-Clip, government officials gain access to a centralized and efficient system
-              for monitoring news coverage.
-            </p>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">Tech Stack: NextJS (Frontend), Golang (Backend)</p>
-            <div class="flex items-center gap-4 mt-5 md:mt-8">
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img src="@/assets/images/tech/next.svg" alt="" loading="lazy" />
-              </div>
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img src="@/assets/images/tech/go.svg" alt="" loading="lazy" />
-              </div>
-            </div>
-            <div class="inline-block mt-8">
-              <a href="https://eclip.jabarprov.go.id" target="_blank"
-                class="flex items-center gap-2.5 py-3.5 text-sm font-semibold px-5 border-2 border-dark duration-300 hover:bg-dark hover:text-white dark:border-white/[14%] dark:hover:bg-white dark:hover:text-dark">
-                View Project
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M14.0035 7.4083L5.41176 16L4 14.5882L12.5917 5.99654H5.01905V4H16V14.981H14.0035V7.4083Z"
-                    fill="currentColor" />
-                </svg>
-              </a>
-            </div>
-          </div>
-          <div class="xl:max-w-[670px] lg:max-w-[400px] w-full lg:order-2 order-1">
-            <div class="relative w-full h-full bg-gray-100 flex items-center justify-center">
-              <img loading="lazy" src="@/assets/images/work/eclip.png" class="max-w-full max-h-full object-contain p-6"
-                alt="" />
-            </div>
-          </div>
-        </div>
-        <div class="flex flex-wrap lg:flex-nowrap items-stretch border-2 border-gray/20 dark:border-white/[12%]"
-          data-aos="fade-up" data-aos-duration="1000">
-          <div class="order-2 p-10 md:p-12 lg:flex-1 lg:order-1">
-            <p class="text-[#453DB1] text-[22px] font-bold">Employee Assessment Application</p>
-            <a href="https://app.employee-experience.id" target="_blank"
-              class="font-bold text-2xl/normal md:text-3xl/normal lg:text-[40px]/normal inline-block mt-5">
-              Employee Experience (EMX)
-            </a>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">
-              This application is useful for assessing employee performance and engagement. It provides a platform for
-              collecting feedback and tracking progress over time. Employee assessment is carried out by answering
-              several questions via chat in the application which will be assessed for each answer point.
-            </p>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">Tech Stack: NextJS (Frontend), Golang (Backend)</p>
-            <div class="flex items-center gap-4 mt-5 md:mt-8">
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img src="@/assets/images/tech/next.svg" alt="" loading="lazy" />
-              </div>
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img src="@/assets/images/tech/go.svg" alt="" loading="lazy" />
-              </div>
-            </div>
-            <div class="inline-block mt-8">
-              <a href="https://app.employee-experience.id" target="_blank"
-                class="flex items-center gap-2.5 py-3.5 text-sm font-semibold px-5 border-2 border-dark duration-300 hover:bg-dark hover:text-white dark:border-white/[14%] dark:hover:bg-white dark:hover:text-dark">
-                View Project
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M14.0035 7.4083L5.41176 16L4 14.5882L12.5917 5.99654H5.01905V4H16V14.981H14.0035V7.4083Z"
-                    fill="currentColor" />
-                </svg>
-              </a>
-            </div>
-          </div>
-          <div class="xl:max-w-[670px] lg:max-w-[400px] w-full lg:order-2 order-1">
-            <div class="relative w-full h-full bg-gray-100 flex items-center justify-center">
-              <img loading="lazy" src="@/assets/images/work/emx.png" class="max-w-full max-h-full object-contain p-6"
-                alt="" />
-            </div>
-          </div>
-        </div>
-        <div class="flex flex-wrap lg:flex-nowrap items-stretch border-2 border-gray/20 dark:border-white/[12%]"
-          data-aos="fade-up" data-aos-duration="1000">
-          <div class="order-2 p-10 md:p-12 lg:flex-1 lg:order-1">
-            <p class="text-[#453DB1] text-[22px] font-bold">Outfit Planner and Annotation WebApp</p>
-            <a href="https://www.spiffify.app" target="_blank"
-              class="font-bold text-2xl/normal md:text-3xl/normal lg:text-[40px]/normal inline-block mt-5">
-              Spiffify
-            </a>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">
-              Spiffify helps users curate stylish looks by suggesting outfits based on their existing wardrobe. This
-              innovative app doesn't just stop at outfit suggestions; it empowers users to annotate and label individual
-              items, creating a personalized fashion catalog within the app. Spiffify streamlines the decision-making
-              process for daily attire, taking the guesswork out of what to wear and allowing users to express their
-              unique style with ease.
-            </p>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">Tech Stack: VueJS (Frontend), ExpressJS (Backend)</p>
-            <div class="flex items-center gap-4 mt-5 md:mt-8">
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img loading="lazy" src="@/assets/images/tech/vue.svg" alt="" />
-              </div>
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img loading="lazy" src="@/assets/images/tech/node.svg" alt="" />
-              </div>
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img loading="lazy" src="@/assets/images/tech/flutter.svg" alt="" />
-              </div>
-            </div>
-            <div class="inline-block mt-8">
-              <a href="https://play.google.com/store/apps/details?id=app.spiffify.spiffify_app&hl=en" target="_blank"
-                class="flex items-center gap-2.5 py-3.5 text-sm font-semibold px-5 border-2 border-dark duration-300 hover:bg-dark hover:text-white dark:border-white/[14%] dark:hover:bg-white dark:hover:text-dark">
-                Download App
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M14.0035 7.4083L5.41176 16L4 14.5882L12.5917 5.99654H5.01905V4H16V14.981H14.0035V7.4083Z"
-                    fill="currentColor" />
-                </svg>
-              </a>
-            </div>
-          </div>
-          <div class="xl:max-w-[670px] lg:max-w-[400px] w-full lg:order-2 order-1">
-            <div class="relative w-full h-full bg-gray-100 flex items-center justify-center">
-              <img loading="lazy" src="@/assets/images/work/spiffify.png"
-                class="max-w-full max-h-full object-contain p-6" alt="" />
-            </div>
-          </div>
-        </div>
-        <div class="flex flex-wrap lg:flex-nowrap items-stretch border-2 border-gray/20 dark:border-white/[12%]"
-          data-aos="fade-up" data-aos-duration="1000">
-          <div class="order-2 p-10 md:p-12 lg:flex-1 lg:order-1">
-            <p class="text-[#453DB1] text-[22px] font-bold">E-Commerce WebApp</p>
-            <a href="https://crystalsea.sg" target="_blank"
-              class="font-bold text-2xl/normal md:text-3xl/normal lg:text-[40px]/normal inline-block mt-5">
-              Crystal of The Sea
-            </a>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">
-              Crystal of The Sea is a company that selling a healthy food such as brown anchovy etc. This e-commerce
-              provide a transaction app and company profile.
-            </p>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">Tech Stack: NextJS (Frontend), ExpressJS (Backend)</p>
-            <div class="flex items-center gap-4 mt-5 md:mt-8">
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img loading="lazy" src="@/assets/images/tech/next.svg" alt="" />
-              </div>
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img loading="lazy" src="@/assets/images/tech/vue.svg" alt="" />
-              </div>
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img loading="lazy" src="@/assets/images/tech/node.svg" alt="" />
-              </div>
-            </div>
-            <div class="inline-block mt-8">
-              <a href="https://crystalsea.sg" target="_blank"
-                class="flex items-center gap-2.5 py-3.5 text-sm font-semibold px-5 border-2 border-dark duration-300 hover:bg-dark hover:text-white dark:border-white/[14%] dark:hover:bg-white dark:hover:text-dark">
-                View Project
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M14.0035 7.4083L5.41176 16L4 14.5882L12.5917 5.99654H5.01905V4H16V14.981H14.0035V7.4083Z"
-                    fill="currentColor" />
-                </svg>
-              </a>
-            </div>
-          </div>
-          <div class="xl:max-w-[670px] lg:max-w-[400px] w-full lg:order-2 order-1">
-            <div class="relative w-full h-full bg-gray-100 flex items-center justify-center">
-              <img loading="lazy" src="@/assets/images/work/crystalsea.png"
-                class="max-w-full max-h-full object-contain p-6" alt="" />
-            </div>
-          </div>
-        </div>
-        <div class="flex flex-wrap lg:flex-nowrap items-stretch border-2 border-gray/20 dark:border-white/[12%]"
-          data-aos="fade-up" data-aos-duration="1000">
-          <div class="order-2 p-10 md:p-12 lg:flex-1 lg:order-1">
-            <p class="text-[#453DB1] text-[22px] font-bold">Company Profile Website</p>
-            <a href="https://faxtor.co.id" target="_blank"
-              class="font-bold text-2xl/normal md:text-3xl/normal lg:text-[40px]/normal inline-block mt-5">
-              Faxtor Indonesia
-            </a>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">
-              Faxtor Company Profile that provide all the information about Faxtor Company such as psychological
-              instrument that used by Faxtor, all the member of Faxtor etc.
-            </p>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">Tech Stack: NextJS (Frontend), Golang (Backend)</p>
-            <div class="flex items-center gap-4 mt-5 md:mt-8">
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img src="@/assets/images/tech/next.svg" alt="" loading="lazy" />
-              </div>
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img src="@/assets/images/tech/go.svg" alt="" loading="lazy" />
-              </div>
-            </div>
-            <div class="inline-block mt-8">
-              <a href="https://faxtor.co.id" target="_blank"
-                class="flex items-center gap-2.5 py-3.5 text-sm font-semibold px-5 border-2 border-dark duration-300 hover:bg-dark hover:text-white dark:border-white/[14%] dark:hover:bg-white dark:hover:text-dark">
-                View Project
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M14.0035 7.4083L5.41176 16L4 14.5882L12.5917 5.99654H5.01905V4H16V14.981H14.0035V7.4083Z"
-                    fill="currentColor" />
-                </svg>
-              </a>
-            </div>
-          </div>
-          <div class="xl:max-w-[670px] lg:max-w-[400px] w-full lg:order-2 order-1">
-            <div class="relative w-full h-full bg-gray-100 flex items-center justify-center">
-              <img loading="lazy" src="@/assets/images/work/faxtor.png" class="max-w-full max-h-full object-contain p-6"
-                alt="" />
-            </div>
-          </div>
-        </div>
-        <div class="flex flex-wrap lg:flex-nowrap items-stretch border-2 border-gray/20 dark:border-white/[12%]"
-          data-aos="fade-up" data-aos-duration="1000">
-          <div class="order-2 p-10 md:p-12 lg:flex-1 lg:order-1">
-            <p class="text-[#453DB1] text-[22px] font-bold">IoT Monitoring WebApp</p>
-            <a class="font-bold text-2xl/normal md:text-3xl/normal lg:text-[40px]/normal inline-block mt-5">
-              POC MQTT UBS
-            </a>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">
-              This web is useful to monitoring all the devices using MQTT Paho (broker).
-            </p>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">Tech Stack: NuxtJS (Frontend), Golang (Backend)</p>
-            <div class="flex items-center gap-4 mt-5 md:mt-8">
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img loading="lazy" src="@/assets/images/tech/nuxt.svg" alt="" />
-              </div>
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img loading="lazy" src="@/assets/images/tech/go.svg" alt="" />
-              </div>
-            </div>
-          </div>
-          <div class="xl:max-w-[670px] lg:max-w-[400px] w-full lg:order-2 order-1">
-            <div class="relative w-full h-full bg-gray-100 flex items-center justify-center">
-              <img loading="lazy" src="@/assets/images/work/ubs.png" class="max-w-full max-h-full object-contain p-6"
-                alt="" />
-            </div>
-          </div>
-        </div>
-        <div class="flex flex-wrap lg:flex-nowrap items-stretch border-2 border-gray/20 dark:border-white/[12%]"
-          data-aos="fade-up" data-aos-duration="1000">
-          <div class="order-2 p-10 md:p-12 lg:flex-1 lg:order-1">
-            <p class="text-[#453DB1] text-[22px] font-bold">Measurement WebApp</p>
-            <a class="font-bold text-2xl/normal md:text-3xl/normal lg:text-[40px]/normal inline-block mt-5"> Teraa </a>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">
-              This web application is useful for user that want to get a measure for some instrument. As an example, if
-              we have Instrument A, it will have some parameter such as pH, waste water, etc.
-            </p>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">Tech Stack: NuxtJS (Frontend), Golang (Backend)</p>
-            <div class="flex items-center gap-4 mt-5 md:mt-8">
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img loading="lazy" src="@/assets/images/tech/nuxt.svg" alt="" />
-              </div>
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img loading="lazy" src="@/assets/images/tech/go.svg" alt="" />
-              </div>
-            </div>
-          </div>
-          <div class="xl:max-w-[670px] lg:max-w-[400px] w-full lg:order-2 order-1">
-            <div class="relative w-full h-full bg-gray-100 flex items-center justify-center">
-              <img loading="lazy" src="@/assets/images/work/teraa.png" class="max-w-full max-h-full object-contain p-6"
-                alt="" />
-            </div>
-          </div>
-        </div>
-        <div class="flex flex-wrap lg:flex-nowrap items-stretch border-2 border-gray/20 dark:border-white/[12%]"
-          data-aos="fade-up" data-aos-duration="1000">
-          <div class="order-2 p-10 md:p-12 lg:flex-1 lg:order-1">
-            <p class="text-[#453DB1] text-[22px] font-bold">IoT Sensor WebApp</p>
-            <a target="_blank"
-              class="font-bold text-2xl/normal md:text-3xl/normal lg:text-[40px]/normal inline-block mt-5">
-              Mastermine
-            </a>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">
-              This web application is useful some data from microcontroller that given by sensors and actuator. User can
-              analyze all the sensors data, and do some act to trigger the actuator using this website.
-            </p>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">
-              Tech Stack: NuxtJS (Frontend), Golang (Backend), Apache Kafka (Message Broker)
-            </p>
-            <div class="flex items-center gap-4 mt-5 md:mt-8">
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img loading="lazy" src="@/assets/images/tech/nuxt.svg" alt="" />
-              </div>
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img loading="lazy" src="@/assets/images/tech/go.svg" alt="" />
-              </div>
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img loading="lazy" src="@/assets/images/tech/kafka.svg" alt="" />
-              </div>
-            </div>
-          </div>
-          <div class="xl:max-w-[670px] lg:max-w-[400px] w-full lg:order-2 order-1">
-            <div class="relative w-full h-full bg-gray-100 flex items-center justify-center">
-              <img loading="lazy" src="@/assets/images/work/mastermine.png"
-                class="max-w-full max-h-full object-contain p-6" alt="" />
-            </div>
-          </div>
-        </div>
-        <div class="flex flex-wrap lg:flex-nowrap items-stretch border-2 border-gray/20 dark:border-white/[12%]"
-          data-aos="fade-up" data-aos-duration="1000">
-          <div class="order-2 p-10 md:p-12 lg:flex-1 lg:order-1">
-            <p class="text-[#453DB1] text-[22px] font-bold">Inventory Management</p>
-            <a href="https://infinity88.id" target="_blank"
-              class="font-bold text-2xl/normal md:text-3xl/normal lg:text-[40px]/normal inline-block mt-5">
-              Singgalang
-            </a>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">
-              A new inventory management application called Singgalang App has been introduced, specifically designed
-              for businesses dealing in gold and diamonds. Singgalang App streamlines the process of tracking and
-              managing precious inventory. Users can leverage the built-in barcode scanner to effortlessly capture data
-              on each piece of gold or diamond, ensuring comprehensive and accurate records.
-            </p>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">
-              Tech Stack: VueJS (Frontend), Laravel and Golang (Backend)
-            </p>
-            <div class="flex items-center gap-4 mt-5 md:mt-8">
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img loading="lazy" src="@/assets/images/tech/vue.svg" alt="" />
-              </div>
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img loading="lazy" src="@/assets/images/tech/laravel.svg" alt="" />
-              </div>
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img loading="lazy" src="@/assets/images/tech/go.svg" alt="" />
-              </div>
-            </div>
-            <div class="inline-block mt-8">
-              <a href="https://infinity88.id" target="_blank"
-                class="flex items-center gap-2.5 py-3.5 text-sm font-semibold px-5 border-2 border-dark duration-300 hover:bg-dark hover:text-white dark:border-white/[14%] dark:hover:bg-white dark:hover:text-dark">
-                View Project
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M14.0035 7.4083L5.41176 16L4 14.5882L12.5917 5.99654H5.01905V4H16V14.981H14.0035V7.4083Z"
-                    fill="currentColor" />
-                </svg>
-              </a>
-            </div>
-          </div>
-          <div class="xl:max-w-[670px] lg:max-w-[400px] w-full lg:order-2 order-1">
-            <div class="relative w-full h-full bg-gray-100 flex items-center justify-center">
-              <img loading="lazy" src="@/assets/images/work/singgalang.png"
-                class="max-w-full max-h-full object-contain p-6" alt="" />
-            </div>
-          </div>
-        </div>
-        <div class="flex flex-wrap lg:flex-nowrap items-stretch border-2 border-gray/20 dark:border-white/[12%]"
-          data-aos="fade-up" data-aos-duration="1000">
-          <div class="order-2 p-10 md:p-12 lg:flex-1 lg:order-1">
-            <p class="text-[#453DB1] text-[22px] font-bold">3D Object Web Map</p>
-            <a href="https://bhumi.atrbpn.go.id/peta" target="_blank"
-              class="font-bold text-2xl/normal md:text-3xl/normal lg:text-[40px]/normal inline-block mt-5">
-              ATR/BPN Geospatial Map
-            </a>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">
-              This web application is useful to calculate some distance, area or measure of some landfill and 3D
-              building asset. Took Bing Maps as a basemap, this web application acts like a map in general with some
-              special features in processing its spatial data.
-            </p>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">Tech Stack: ReactJS (Frontend) and ExpressJS (Backend)</p>
-            <div class="flex items-center gap-4 mt-5 md:mt-8">
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img loading="lazy" src="@/assets/images/tech/react.svg" alt="" />
-              </div>
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img loading="lazy" src="@/assets/images/tech/node.svg" alt="" />
-              </div>
-            </div>
-            <div class="inline-block mt-8">
-              <a href="https://bhumi.atrbpn.go.id/peta" target="_blank"
-                class="flex items-center gap-2.5 py-3.5 text-sm font-semibold px-5 border-2 border-dark duration-300 hover:bg-dark hover:text-white dark:border-white/[14%] dark:hover:bg-white dark:hover:text-dark">
-                View Project
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M14.0035 7.4083L5.41176 16L4 14.5882L12.5917 5.99654H5.01905V4H16V14.981H14.0035V7.4083Z"
-                    fill="currentColor" />
-                </svg>
-              </a>
-            </div>
-          </div>
-          <div class="xl:max-w-[670px] lg:max-w-[400px] w-full lg:order-2 order-1">
-            <div class="relative w-full h-full bg-gray-100 flex items-center justify-center">
-              <img loading="lazy" src="@/assets/images/work/jica.png" class="max-w-full max-h-full object-contain p-6"
-                alt="" />
-            </div>
-          </div>
-        </div>
-        <div class="flex flex-wrap lg:flex-nowrap items-stretch border-2 border-gray/20 dark:border-white/[12%]"
-          data-aos="fade-up" data-aos-duration="1000">
-          <div class="order-2 p-10 md:p-12 lg:flex-1 lg:order-1">
-            <p class="text-[#453DB1] text-[22px] font-bold">Backoffice System</p>
-            <a target="_blank"
-              class="font-bold text-2xl/normal md:text-3xl/normal lg:text-[40px]/normal inline-block mt-5">
-              Aplikasi Penilaian Dosen
-            </a>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">
-              This website is an backoffice system for lecturer in Physics Department, Padjadjaran University. It helps
-              head of physics department to assess lecturers about the activeness of uploading journals to Scopus.
-            </p>
-            <p class="text-gray max-w-[420px] mt-3 md:mt-5">
-              Tech Stack: Python Django (Backend) and HTML, CSS and JS (Frontend)
-            </p>
-            <div class="flex items-center g mt-5 md:mt-8">
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img loading="lazy" src="@/assets/images/tech/django.svg" alt="" />
-              </div>
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img loading="lazy" src="@/assets/images/tech/python.svg" alt="" />
-              </div>
-              <div class="border-2 border-gray/[14%] h-14 w-14 rounded-full flex items-center justify-center">
-                <img loading="lazy" src="@/assets/images/tech/html.svg" alt="" />
-              </div>
-            </div>
-          </div>
-          <div class="xl:max-w-[670px] lg:max-w-[400px] w-full lg:order-2 order-1">
-            <div class="relative w-full h-full bg-gray-100 flex items-center justify-center">
-              <img loading="lazy" src="@/assets/images/work/kifisika.png"
-                class="max-w-full max-h-full object-contain p-6" alt="" />
-            </div>
-          </div>
-        </div>
+          </li>
+        </ol>
       </div>
     </div>
   </section>
-  <!-- End Work -->
 </template>
+
+<style scoped>
+.ed-work {
+  border-top: var(--rule-hair) solid var(--color-rule);
+  background-color: var(--color-paper);
+}
+
+.ed-work-stage {
+  padding-block: clamp(1.75rem, 5vw, 3.5rem) clamp(2.25rem, 5vw, 3.75rem);
+  overflow-x: clip;
+}
+
+.ed-work-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: var(--rule-hair) solid var(--color-rule-strong);
+}
+
+@media (min-width: 48rem) {
+  .ed-work-top {
+    gap: 1.25rem 2rem;
+    padding-bottom: 1.5rem;
+  }
+}
+
+.ed-section-num {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+}
+
+.ed-section-title {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.65rem, 3vw, 2.45rem);
+  font-weight: 500;
+  line-height: 1.12;
+  color: var(--color-ink);
+}
+
+.ed-work-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+  width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 56rem) {
+  .ed-work-controls {
+    width: auto;
+    align-items: flex-end;
+    gap: 0.85rem;
+  }
+}
+
+.ed-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  width: 100%;
+}
+
+@media (min-width: 48rem) {
+  .ed-filters {
+    display: flex;
+    flex-wrap: wrap;
+    width: auto;
+  }
+}
+
+.ed-filter-btn {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.65rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-align: center;
+  background-color: transparent;
+  color: var(--color-ink-muted);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-sharp);
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+
+@media (min-width: 48rem) {
+  .ed-filter-btn {
+    padding: 0.4rem 0.85rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+.ed-filter-btn:hover {
+  color: var(--color-ink);
+  border-color: var(--color-rule-strong);
+}
+
+.ed-filter-btn.is-active {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  border-color: var(--color-ink);
+}
+
+/* Progress readout */
+.ed-progress-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-muted);
+}
+
+.ed-progress-track {
+  display: inline-block;
+  width: 6.5rem;
+  height: 2px;
+  background-color: var(--color-rule);
+  overflow: hidden;
+}
+
+.ed-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-accent);
+  transform-origin: left center;
+}
+
+.ed-scroll-cue {
+  color: var(--color-accent);
+}
+
+/* Horizontal viewport & track */
+.ed-hscroll-viewport {
+  margin-top: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.ed-hscroll-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .ed-hscroll-viewport {
+    margin-top: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ed-hscroll-viewport {
+    overflow: hidden;
+    scroll-snap-type: none;
+  }
+}
+
+.ed-hscroll-track {
+  list-style: none;
+  margin: 0;
+  padding: 0 max(var(--page-gutter), calc((100vw - var(--page-max)) / 2 + var(--page-gutter)));
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1rem;
+  width: max-content;
+}
+
+@media (min-width: 48rem) {
+  .ed-hscroll-track {
+    gap: 1.5rem;
+  }
+}
+
+/* Editorial Exhibition Card */
+.ed-hcard {
+  flex: 0 0 auto;
+  width: min(84vw, 21.5rem);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-paper);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-sharp);
+  scroll-snap-align: start;
+  transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ed-hcard:hover {
+    border-color: var(--color-rule-strong);
+    transform: translateY(-3px);
+  }
+}
+
+@media (min-width: 768px) {
+  .ed-hcard {
+    width: clamp(22rem, 34vw, 28rem);
+  }
+}
+
+.ed-hcard-media {
+  position: relative;
+  margin: 0;
+  background-color: var(--color-paper-2);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  aspect-ratio: 16 / 9;
+  padding: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .ed-hcard-media {
+    aspect-ratio: 16 / 10;
+    padding: 1rem;
+  }
+}
+
+.ed-hcard-num {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.75rem;
+  z-index: 2;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  padding: 0.15rem 0.45rem;
+  background-color: var(--color-paper);
+  border: var(--rule-hair) solid var(--color-rule);
+  color: var(--color-accent);
+}
+
+.ed-hcard-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ed-hcard-img {
+    transition: transform 420ms var(--ease-out);
+  }
+
+  .ed-hcard:hover .ed-hcard-img {
+    transform: scale(1.03);
+  }
+}
+
+.ed-hcard-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.15rem 1.25rem 1.25rem;
+  min-width: 0;
+}
+
+.ed-hcard-kind {
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.ed-hcard-title {
+  margin: 0.45rem 0 0;
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+
+.ed-hcard-title-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--dur-short) var(--ease-out);
+}
+
+.ed-hcard-title-link:hover {
+  color: var(--color-accent);
+}
+
+.ed-hcard-summary {
+  margin: 0.65rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ed-hcard-foot {
+  margin-top: auto;
+  padding-top: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ed-hcard-stack {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.ed-stack-pill {
+  font-size: 0.7rem;
+  padding: 0.18rem 0.5rem;
+  background-color: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
+  color: var(--color-ink);
+  border-radius: var(--radius-sharp);
+}
+
+.ed-hcard-action {
+  padding-top: 0.5rem;
+  border-top: var(--rule-hair) solid var(--color-rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ed-private-note {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 0.74rem;
+  color: var(--color-ink-muted);
+  letter-spacing: 0.04em;
+}
+</style>

@@ -5,7 +5,8 @@
     4. CONTACT               *
 ******************************/
 
-@import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Sora:wght@400;500;600;700&display=swap");
+@import "./tokens.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
