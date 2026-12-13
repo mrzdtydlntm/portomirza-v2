@@ -79,10 +79,12 @@ export default {
           const target = document.querySelector(href);
           if (!target) return;
           event.preventDefault();
-          const targetY =
-            href === "#home"
-              ? 0
-              : Math.max(0, target.getBoundingClientRect().top + window.scrollY - getNavHeight());
+          let targetY = 0;
+          if (href === "#work") {
+            targetY = Math.max(0, target.getBoundingClientRect().top + window.scrollY);
+          } else if (href !== "#home") {
+            targetY = Math.max(0, target.getBoundingClientRect().top + window.scrollY - getNavHeight());
+          }
           lenis.scrollTo(targetY, { duration: 1.05 });
         };
         document.addEventListener("click", anchorClickHandler);

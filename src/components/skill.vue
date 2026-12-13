@@ -7,7 +7,7 @@ export default {
         {
           category: "Backend & APIs",
           note: "Primary daily stack for high-throughput services",
-          items: ["Go (Golang)", "Node.js", "ExpressJS", "Supabase", "Python / Django", "Laravel"],
+          items: ["Go (Golang)", "Rust", "Node.js", "ExpressJS", "Supabase", "Python / Django", "Laravel"],
         },
         {
           category: "Cloud & DevOps",

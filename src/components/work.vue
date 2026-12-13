@@ -226,11 +226,20 @@ export default {
   },
   mounted() {
     this._mm = null;
+    this._onLoadRefresh = () => ScrollTrigger.refresh();
+    window.addEventListener("load", this._onLoadRefresh);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => ScrollTrigger.refresh());
+    }
     this.$nextTick(() => {
       this.setupHorizontalScroll();
     });
   },
   beforeUnmount() {
+    if (this._onLoadRefresh) {
+      window.removeEventListener("load", this._onLoadRefresh);
+      this._onLoadRefresh = null;
+    }
     if (this._mm) {
       this._mm.revert();
       this._mm = null;
@@ -307,11 +316,6 @@ export default {
 
         const total = this.filteredProjects.length;
         const isMobile = window.matchMedia("(max-width: 767px)").matches;
-        const getPinStart = () => {
-          const nav = document.getElementById("navbar");
-          const navH = nav ? Math.ceil(nav.getBoundingClientRect().height) : 72;
-          return `top ${navH}px`;
-        };
         this.setProgressVisual(0);
 
         gsap.to(track, {
@@ -319,11 +323,10 @@ export default {
           ease: "none",
           scrollTrigger: {
             trigger: stage,
-            start: getPinStart,
+            start: "top top",
             end: () => `+=${getScrollAmount()}`,
             pin: true,
             scrub: isMobile ? 0.65 : 1,
-            anticipatePin: 1,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
               this.setProgressVisual(self.progress);
@@ -457,7 +460,8 @@ export default {
 }
 
 .ed-work-stage {
-  padding-block: clamp(1.75rem, 5vw, 3.5rem) clamp(2.25rem, 5vw, 3.75rem);
+  padding-top: calc(var(--nav-offset, 6.5rem) + clamp(1.25rem, 3vw, 2.25rem));
+  padding-bottom: clamp(2.25rem, 5vw, 3.75rem);
   overflow-x: clip;
 }
 
