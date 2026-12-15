@@ -32,7 +32,7 @@ export default {
             <ol class="ed-timeline">
               <li
                 v-for="(item, idx) in content.experience.items"
-                :key="`${item.period}-${item.org}-${idx}`"
+                :key="`exp-${idx}`"
                 class="ed-entry"
                 data-reveal
                 :style="{ '--i': Math.min(idx, 3) }"
@@ -64,7 +64,7 @@ export default {
             <ol class="ed-timeline">
               <li
                 v-for="(edu, idx) in content.experience.education"
-                :key="`${edu.period}-${idx}`"
+                :key="`edu-${idx}`"
                 class="ed-entry"
                 data-reveal
                 :style="{ '--i': idx }"

@@ -7,7 +7,7 @@ import Skill from "../components/skill.vue";
 import Education from "../components/education.vue";
 import Work from "../components/work.vue";
 import Footer from "../components/footer.vue";
-import { onMounted, onUnmounted } from "vue";
+import { onMounted, onUnmounted, watch, nextTick } from "vue";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -93,6 +93,13 @@ export default {
       }
 
       // Once-only scroll reveal via IntersectionObserver
+      const observeUnrevealed = () => {
+        if (!revealObserver) return;
+        document.querySelectorAll("[data-reveal]:not(.is-visible)").forEach((el) => {
+          revealObserver.observe(el);
+        });
+      };
+
       const revealNodes = Array.from(document.querySelectorAll("[data-reveal]"));
       if (!prefersReducedMotion && revealNodes.length && "IntersectionObserver" in window) {
         document.documentElement.classList.add("js-motion");
@@ -106,8 +113,12 @@ export default {
           },
           { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
         );
-        revealNodes.forEach((el) => revealObserver.observe(el));
+        observeUnrevealed();
       }
+
+      watch(locale, () => {
+        nextTick(observeUnrevealed);
+      });
 
       // Scrollspy: native scroll-target-group with IntersectionObserver fallback
       const navLinks = Array.from(document.querySelectorAll(".ed-nav-link"));
