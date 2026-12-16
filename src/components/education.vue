@@ -20,7 +20,7 @@ export default {
         </div>
 
         <div class="ed-exp-content">
-          <h2 class="ed-section-title ed-display" data-reveal style="--i: 1">
+          <h2 class="ed-section-title ed-display" data-reveal="mask" style="--i: 1">
             {{ content.experience.title }}
           </h2>
 
@@ -29,6 +29,7 @@ export default {
             <h3 class="ed-subgroup-label ed-mono" data-reveal>
               {{ content.experience.careerHeading }}
             </h3>
+            <hr class="ed-rule ed-timeline-rule" data-reveal="rule" aria-hidden="true" />
             <ol class="ed-timeline">
               <li
                 v-for="(item, idx) in content.experience.items"
@@ -61,6 +62,7 @@ export default {
             <h3 class="ed-subgroup-label ed-mono" data-reveal>
               {{ content.experience.educationHeading }}
             </h3>
+            <hr class="ed-rule ed-timeline-rule" data-reveal="rule" aria-hidden="true" />
             <ol class="ed-timeline">
               <li
                 v-for="(edu, idx) in content.experience.education"
@@ -142,11 +144,15 @@ export default {
   color: var(--color-ink-muted);
 }
 
+.ed-timeline-rule {
+  margin: 0;
+  border-top-color: var(--color-rule-strong);
+}
+
 .ed-timeline {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: var(--rule-hair) solid var(--color-rule-strong);
 }
 
 .ed-entry {

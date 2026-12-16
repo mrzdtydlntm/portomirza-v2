@@ -104,19 +104,21 @@ export default {
           </div>
 
           <!-- Wide editorial body -->
-          <div class="ed-about-body" data-reveal style="--i: 1">
-            <h2 class="ed-section-title ed-display">
+          <div class="ed-about-body">
+            <h2 class="ed-section-title ed-display" data-reveal="mask" style="--i: 1">
               {{ content.about.title }}
             </h2>
 
-            <div class="ed-prose">
+            <div class="ed-prose" data-reveal style="--i: 2">
               <p v-for="(para, idx) in content.about.paragraphs" :key="idx">
                 {{ para }}
               </p>
             </div>
 
+            <hr class="ed-rule ed-ledger-rule" data-reveal="rule" style="--i: 2" aria-hidden="true" />
+
             <!-- Hairline fact ledger -->
-            <dl class="ed-ledger">
+            <dl class="ed-ledger" data-reveal style="--i: 3">
               <div class="ed-ledger-row">
                 <dt class="ed-mono">{{ content.about.ledger.email }}</dt>
                 <dd>
@@ -381,11 +383,15 @@ export default {
   margin: 0;
 }
 
-.ed-ledger {
+.ed-ledger-rule {
   margin: 2.5rem 0 0;
+  border-top-color: var(--color-rule-strong);
+}
+
+.ed-ledger {
+  margin: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: var(--rule-hair) solid var(--color-rule);
 }
 
 @media (max-width: 40rem) {

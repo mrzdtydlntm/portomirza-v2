@@ -7,7 +7,7 @@ import Skill from "../components/skill.vue";
 import Education from "../components/education.vue";
 import Work from "../components/work.vue";
 import Footer from "../components/footer.vue";
-import { onMounted, onUnmounted, watch, nextTick } from "vue";
+import { ref, onMounted, onUnmounted, watch, nextTick } from "vue";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -29,10 +29,16 @@ export default {
   },
   setup() {
     const { locale, content, setLocale } = useI18n();
+    const isSwitchingLang = ref(false);
+    const spotlightEl = ref(null);
     let lenis = null;
     let tickerFn = null;
     let anchorClickHandler = null;
     let resizeNavHandler = null;
+    let pointerMoveHandler = null;
+    let pointerLeaveHandler = null;
+    let spotRaf = 0;
+    let langTimer = 0;
     let navObserver = null;
     let revealObserver = null;
     let scrollEndHandler = null;
@@ -111,14 +117,46 @@ export default {
               obs.unobserve(entry.target);
             });
           },
-          { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+          { rootMargin: "0px 0px -6% 0px", threshold: 0 }
         );
         observeUnrevealed();
       }
 
       watch(locale, () => {
+        if (!prefersReducedMotion) {
+          isSwitchingLang.value = true;
+          clearTimeout(langTimer);
+          langTimer = window.setTimeout(() => {
+            isSwitchingLang.value = false;
+          }, 190);
+        }
         nextTick(observeUnrevealed);
       });
+
+      // A · Desktop cursor spotlight (pointer: fine + reduced-motion safe, rAF throttled)
+      const supportsFinePointer =
+        window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      if (!prefersReducedMotion && supportsFinePointer && spotlightEl.value) {
+        let nextX = 0;
+        let nextY = 0;
+        pointerMoveHandler = (e) => {
+          nextX = e.clientX;
+          nextY = e.clientY;
+          if (spotRaf) return;
+          spotRaf = window.requestAnimationFrame(() => {
+            spotRaf = 0;
+            if (!spotlightEl.value) return;
+            spotlightEl.value.style.setProperty("--spot-x", `${nextX}px`);
+            spotlightEl.value.style.setProperty("--spot-y", `${nextY}px`);
+            spotlightEl.value.classList.add("is-active");
+          });
+        };
+        pointerLeaveHandler = () => {
+          if (spotlightEl.value) spotlightEl.value.classList.remove("is-active");
+        };
+        window.addEventListener("pointermove", pointerMoveHandler, { passive: true });
+        document.documentElement.addEventListener("pointerleave", pointerLeaveHandler);
+      }
 
       // Scrollspy: native scroll-target-group with IntersectionObserver fallback
       const navLinks = Array.from(document.querySelectorAll(".ed-nav-link"));
@@ -160,6 +198,12 @@ export default {
 
     onUnmounted(() => {
       if (resizeNavHandler) window.removeEventListener("resize", resizeNavHandler);
+      if (pointerMoveHandler) window.removeEventListener("pointermove", pointerMoveHandler);
+      if (pointerLeaveHandler) {
+        document.documentElement.removeEventListener("pointerleave", pointerLeaveHandler);
+      }
+      if (spotRaf) window.cancelAnimationFrame(spotRaf);
+      clearTimeout(langTimer);
       if (anchorClickHandler) document.removeEventListener("click", anchorClickHandler);
       if (tickerFn) gsap.ticker.remove(tickerFn);
       if (lenis) {
@@ -175,6 +219,8 @@ export default {
       locale,
       content,
       setLocale,
+      isSwitchingLang,
+      spotlightEl,
     };
   },
 };
@@ -182,15 +228,21 @@ export default {
 
 <template>
   <div class="ed-shell">
+    <!-- A · Ambient drafting grid + cursor spotlight -->
+    <div class="ed-ambient-grid" aria-hidden="true"></div>
+    <div ref="spotlightEl" class="ed-ambient-spotlight" aria-hidden="true"></div>
+
     <Navbar />
-    <main id="main-content">
-      <slot />
-      <Service />
-      <Education />
-      <Skill />
-      <Work />
-    </main>
-    <Footer />
+    <div class="ed-lang-fade" :class="{ 'is-switching': isSwitchingLang }">
+      <main id="main-content">
+        <slot />
+        <Service />
+        <Education />
+        <Skill />
+        <Work />
+      </main>
+      <Footer />
+    </div>
 
     <!-- Floating bottom-left EN / ID switcher -->
     <div
@@ -223,9 +275,39 @@ export default {
 
 <style scoped>
 .ed-shell {
+  position: relative;
   min-height: 100vh;
   background-color: var(--color-paper);
   color: var(--color-ink);
+}
+
+/* A · Subtle architectural drafting grid & soft cursor halo */
+.ed-ambient-grid,
+.ed-ambient-spotlight {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+}
+
+.ed-ambient-grid {
+  background-image: linear-gradient(to right, rgba(24, 23, 21, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 23, 21, 0.032) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.ed-ambient-spotlight {
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--spot-x, 50%) var(--spot-y, 30%),
+    rgba(194, 65, 45, 0.075),
+    transparent 70%
+  );
+  transition: opacity 320ms var(--ease-out);
+}
+
+.ed-ambient-spotlight.is-active {
+  opacity: 1;
 }
 
 .ed-floating-lang {

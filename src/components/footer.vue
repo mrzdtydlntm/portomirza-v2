@@ -73,12 +73,14 @@ export default {
             <p class="ed-margin-note">{{ content.contact.marginNote }}</p>
           </div>
 
-          <div class="ed-contact-content" data-reveal style="--i: 1">
-            <h2 class="ed-section-title ed-display">
+          <div class="ed-contact-content">
+            <h2 class="ed-section-title ed-display" data-reveal="mask" style="--i: 1">
               {{ content.contact.title }}
             </h2>
 
-            <div class="ed-contact-grid">
+            <hr class="ed-rule ed-contact-rule" data-reveal="rule" style="--i: 1" aria-hidden="true" />
+
+            <div class="ed-contact-grid" data-reveal style="--i: 2">
               <!-- Inline Web3Forms email form -->
               <form ref="form" @submit.prevent="sendEmail" class="ed-form">
                 <div class="ed-form-row">
@@ -296,8 +298,13 @@ export default {
   max-width: 26ch;
 }
 
+.ed-contact-rule {
+  margin: 2rem 0 0;
+  border-top-color: var(--color-rule-strong);
+}
+
 .ed-contact-grid {
-  margin-top: 2.25rem;
+  margin-top: 2rem;
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: clamp(2rem, 4vw, 3.5rem);

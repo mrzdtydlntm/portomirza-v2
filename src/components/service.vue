@@ -20,9 +20,11 @@ export default {
         </div>
 
         <div class="ed-roles-content">
-          <h2 class="ed-section-title ed-display" data-reveal style="--i: 1">
+          <h2 class="ed-section-title ed-display" data-reveal="mask" style="--i: 1">
             {{ content.roles.title }}
           </h2>
+
+          <hr class="ed-rule ed-list-rule" data-reveal="rule" style="--i: 1" aria-hidden="true" />
 
           <ol class="ed-role-list">
             <li
@@ -94,11 +96,15 @@ export default {
   max-width: 24ch;
 }
 
+.ed-list-rule {
+  margin: 2.5rem 0 0;
+  border-top-color: var(--color-rule-strong);
+}
+
 .ed-role-list {
   list-style: none;
-  margin: 2.5rem 0 0;
+  margin: 0;
   padding: 0;
-  border-top: var(--rule-hair) solid var(--color-rule-strong);
 }
 
 .ed-role-row {
