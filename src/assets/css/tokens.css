@@ -284,4 +284,43 @@ h6 {
     opacity: 1;
     transform: translateY(0);
   }
+
+  /* C · Baseline mask reveal for editorial section headings */
+  .js-motion [data-reveal="mask"] {
+    opacity: 0;
+    clip-path: inset(0 0 85% 0);
+    transform: translateY(16px);
+    transition: opacity 620ms var(--ease-out), clip-path 740ms var(--ease-out),
+      transform 740ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 65ms);
+  }
+
+  .js-motion [data-reveal="mask"].is-visible {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+
+  /* C · Hairline rule draw (left-to-right) */
+  .js-motion [data-reveal="rule"] {
+    opacity: 0;
+    transform-origin: left center;
+    transform: scaleX(0.01);
+    transition: opacity 300ms var(--ease-out), transform 820ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 60ms);
+  }
+
+  .js-motion [data-reveal="rule"].is-visible {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  /* C · Subtle EN/ID language switch crossfade */
+  .ed-lang-fade {
+    transition: opacity 220ms var(--ease-out);
+  }
+
+  .ed-lang-fade.is-switching {
+    opacity: 0.45;
+  }
 }

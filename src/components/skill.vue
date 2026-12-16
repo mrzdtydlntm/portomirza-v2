@@ -20,9 +20,11 @@ export default {
         </div>
 
         <div class="ed-skills-content">
-          <h2 class="ed-section-title ed-display" data-reveal style="--i: 1">
+          <h2 class="ed-section-title ed-display" data-reveal="mask" style="--i: 1">
             {{ content.skills.title }}
           </h2>
+
+          <hr class="ed-rule ed-spec-rule" data-reveal="rule" style="--i: 1" aria-hidden="true" />
 
           <!-- F3 Tabular spec sheet -->
           <div class="ed-spec-table">
@@ -90,9 +92,13 @@ export default {
   color: var(--color-ink);
 }
 
+.ed-spec-rule {
+  margin: 2.25rem 0 0;
+  border-top-color: var(--color-rule-strong);
+}
+
 .ed-spec-table {
-  margin-top: 2.25rem;
-  border-top: var(--rule-hair) solid var(--color-rule-strong);
+  margin: 0;
 }
 
 .ed-spec-row {
