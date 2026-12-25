@@ -191,6 +191,17 @@
     ],
     "projects": [
       {
+        "id": "bearbudget",
+        "category": "product",
+        "kind": "Aplikasi SaaS Keuangan & Anggaran",
+        "title": "BearBudget",
+        "summary": "Aplikasi keuangan pribadi dan anggaran berbasis siklus gajian — mencatat pengeluaran harian, batas kategori, target tabungan, utang-piutang, tagihan rutin, kekayaan bersih, serta insight finansial berbasis AI.",
+        "stack": ["Next.js", "Go", "TypeScript", "Tailwind CSS", "Docker"],
+        "href": "https://bearbudget.id",
+        "cta": "Kunjungi Proyek",
+        "image": "bearbudget.png"
+      },
+      {
         "id": "rallyrank",
         "category": "product",
         "kind": "Platform Olahraga & Gamifikasi",
@@ -202,15 +213,61 @@
         "image": "rallyrank.png"
       },
       {
+        "id": "allobank",
+        "category": "enterprise",
+        "kind": "Konektor Pembayaran Perbankan Digital",
+        "title": "Allo Bank Payment Connector",
+        "summary": "Microservices payment gateway & switching perbankan digital yang mengintegrasikan jaringan QRIS, BI-FAST, RTOL, Rintis, dan Artajasa dengan core banking Temenos melalui ISO 8583, gRPC, dan Apache Kafka.",
+        "stack": ["Go", "Apache Kafka", "gRPC", "MongoDB"],
+        "href": "",
+        "cta": "",
+        "image": "allobank.png"
+      },
+      {
+        "id": "spiffify",
+        "category": "product",
+        "kind": "Perencana Outfit & Lemari Digital",
+        "title": "Spiffify",
+        "summary": "Aplikasi katalog pakaian dan rekomendasi outfit yang memungkinkan pengguna memberi anotasi pada setiap item untuk merancang gaya harian.",
+        "stack": ["Vue.js", "ExpressJS", "Flutter"],
+        "href": "https://play.google.com/store/apps/details?id=app.spiffify.spiffify_app&hl=en",
+        "cta": "Play Store",
+        "secondaryHref": "https://apps.apple.com/us/app/spiffify-outfit-planner/id1593620690",
+        "secondaryCta": "App Store",
+        "image": "spiffify.png"
+      },
+      {
+        "id": "habitat-scbd",
+        "category": "iot",
+        "kind": "Microservices Venue Pintar & Cashless",
+        "title": "Habitat Park SCBD",
+        "summary": "Rangkaian microservice backend untuk Habitat Park SCBD Jakarta yang menghubungkan akses gerbang pintar, pembayaran cashless smartband, aplikasi tenant, aplikasi pengunjung, dan backoffice admin.",
+        "stack": ["Go", "gRPC", "PostgreSQL", "Redis", "Echo"],
+        "href": "https://habitat.id",
+        "cta": "Kunjungi Proyek",
+        "image": "habitat.png"
+      },
+      {
         "id": "faxtor-assessment",
         "category": "product",
         "kind": "Platform Asesmen Psikologi",
         "title": "Faxtor Online Assessment",
         "summary": "Aplikasi tes psikologi untuk mengukur profil kognitif, perilaku, dan kebiasaan kandidat — telah digunakan lebih dari 1.000 peserta dari berbagai perusahaan di Indonesia.",
         "stack": ["Next.js", "Go", "Kubernetes"],
-        "href": "https://carrol-dash.online-assessment.co.id",
+        "href": "https://dash.online-assessment.co.id/login",
         "cta": "Kunjungi Proyek",
         "image": "carrol.png"
+      },
+      {
+        "id": "milikirumah",
+        "category": "product",
+        "kind": "Platform SaaS PropTech & Pra-KPR",
+        "title": "MilikiRumah (TASYA)",
+        "summary": "Platform SaaS PropTech multi-portal untuk developer properti dan calon pembeli rumah — mengelola alur Pra-KPR, verifikasi BI Checking (Credit Bureau) otomatis, OCR dokumen, manajemen leads, dan analitik developer.",
+        "stack": ["Next.js", "Go", "PostgreSQL", "Docker", "AWS"],
+        "href": "https://saas.milikirumah.com",
+        "cta": "Kunjungi Proyek",
+        "image": "milikirumah.png"
       },
       {
         "id": "katahukum",
@@ -235,17 +292,6 @@
         "image": "eclip.png"
       },
       {
-        "id": "atr-bpn",
-        "category": "enterprise",
-        "kind": "Peta Web Geospasial 3D",
-        "title": "ATR/BPN Geospatial Map",
-        "summary": "Aplikasi peta spasial interaktif berbasis Bing Maps untuk menghitung jarak, luas lahan, serta memvisualisasikan aset bangunan 3D.",
-        "stack": ["React", "ExpressJS"],
-        "href": "https://bhumi.atrbpn.go.id/peta",
-        "cta": "Kunjungi Proyek",
-        "image": "jica.png"
-      },
-      {
         "id": "emx",
         "category": "product",
         "kind": "Platform Keterlibatan Karyawan",
@@ -255,17 +301,6 @@
         "href": "https://app.employee-experience.id",
         "cta": "Kunjungi Proyek",
         "image": "emx.png"
-      },
-      {
-        "id": "spiffify",
-        "category": "product",
-        "kind": "Perencana Outfit & Lemari Digital",
-        "title": "Spiffify",
-        "summary": "Aplikasi katalog pakaian dan rekomendasi outfit yang memungkinkan pengguna memberi anotasi pada setiap item untuk merancang gaya harian.",
-        "stack": ["Vue.js", "ExpressJS", "Flutter"],
-        "href": "https://play.google.com/store/apps/details?id=app.spiffify.spiffify_app&hl=en",
-        "cta": "Lihat di Play Store",
-        "image": "spiffify.png"
       },
       {
         "id": "icdr",
@@ -356,6 +391,17 @@
         "image": "teraa.png"
       },
       {
+        "id": "atr-bpn",
+        "category": "enterprise",
+        "kind": "Peta Web Geospasial 3D",
+        "title": "ATR/BPN Geospatial Map",
+        "summary": "Aplikasi peta spasial interaktif berbasis Bing Maps untuk menghitung jarak, luas lahan, serta memvisualisasikan aset bangunan 3D.",
+        "stack": ["React", "ExpressJS"],
+        "href": "https://bhumi.atrbpn.go.id/peta",
+        "cta": "Kunjungi Proyek",
+        "image": "jica.png"
+      },
+      {
         "id": "kifisika",
         "category": "enterprise",
         "kind": "Sistem Backoffice Akademik",
@@ -404,4 +450,3 @@
     }
   }
 }
-

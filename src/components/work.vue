@@ -6,7 +6,11 @@ import { useI18n } from "@/data/i18n";
 gsap.registerPlugin(ScrollTrigger);
 
 const WORK_IMAGES = {
+  "milikirumah.png": require("@/assets/images/work/milikirumah.png"),
+  "bearbudget.png": require("@/assets/images/work/bearbudget.png"),
   "rallyrank.png": require("@/assets/images/work/rallyrank.png"),
+  "allobank.png": require("@/assets/images/work/allobank.png"),
+  "habitat.png": require("@/assets/images/work/habitat.png"),
   "carrol.png": require("@/assets/images/work/carrol.png"),
   "katahukum.png": require("@/assets/images/work/katahukum.png"),
   "eclip.png": require("@/assets/images/work/eclip.png"),
@@ -280,16 +284,27 @@ export default {
                 </ul>
 
                 <div class="ed-hcard-action">
-                  <a
-                    v-if="project.href"
-                    :href="project.href"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="ed-link"
-                  >
-                    {{ project.cta }}
-                    <span class="ed-arrow ed-arrow-up" aria-hidden="true">↗</span>
-                  </a>
+                  <template v-if="project.href">
+                    <a
+                      :href="project.href"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="ed-link"
+                    >
+                      {{ project.cta }}
+                      <span class="ed-arrow ed-arrow-up" aria-hidden="true">↗</span>
+                    </a>
+                    <a
+                      v-if="project.secondaryHref"
+                      :href="project.secondaryHref"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="ed-link"
+                    >
+                      {{ project.secondaryCta }}
+                      <span class="ed-arrow ed-arrow-up" aria-hidden="true">↗</span>
+                    </a>
+                  </template>
                   <span v-else class="ed-private-note ed-mono">
                     {{ content.work.privateLabel }}
                   </span>
@@ -653,8 +668,9 @@ export default {
   padding-top: 0.5rem;
   border-top: var(--rule-hair) solid var(--color-rule);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  gap: 0.25rem 1.25rem;
 }
 
 .ed-private-note {
