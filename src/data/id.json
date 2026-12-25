@@ -1,7 +1,7 @@
 {
   "navbar": {
     "location": "BANDUNG, INDONESIA",
-    "discipline": "SOFTWARE FULLSTACK · DEVOPS · SYSTEM ENGINEERING",
+    "discipline": "SOFTWARE FULLSTACK · DEVSECOPS · SYSTEM ENGINEERING",
     "brandFirst": "Mirza Aditya",
     "brandLast": "Deliantama",
     "homeAria": "Mirza Aditya Deliantama — Beranda",
@@ -20,7 +20,7 @@
     }
   },
   "hero": {
-    "kicker": "FULLSTACK SOFTWARE ENGINEER · DEVOPS · SYSTEM ENGINEER",
+    "kicker": "FULLSTACK SOFTWARE ENGINEER · DEVSECOPS · SYSTEM ANALYST",
     "title": "Mirza Aditya Deliantama",
     "sub": "Membangun aplikasi web end-to-end, infrastruktur cloud yang tangguh, dan sistem berperforma tinggi.",
     "lede": "Lebih dari enam tahun merilis produk full-stack dengan Go, Node.js, Next.js, dan Vue.js bersama infrastruktur Kubernetes dan Terraform — mulai dari arsitektur dan optimasi performa hingga memimpin tim engineering dan keamanan sistem.",
@@ -38,7 +38,7 @@
   "about": {
     "sectionNum": "01 — TENTANG",
     "marginNote": "S1 Fisika, Universitas Padjadjaran. Kini merancang sistem full-stack & cloud dari Bandung.",
-    "title": "Panggil saja Mirza — fullstack & DevOps engineer yang membangun sistem cepat dan selalu andal.",
+    "title": "Panggil saja Mirza — fullstack & DevSecOps engineer yang membangun sistem cepat dan selalu andal.",
     "paragraphs": [
       "Saya mengawali latar belakang di Fisika Universitas Padjadjaran, yang melatih saya memecah masalah kompleks menjadi model yang rapi dan teruji. Selama lebih dari 6 tahun terakhir, saya menerapkan disiplin itu di seluruh stack — membangun API skalabel dengan Go dan Node.js, antarmuka responsif dengan Next.js dan Vue.js, mengoptimalkan performa end-to-end, serta mengotomatisasi deployment dengan Docker, Kubernetes, dan Terraform.",
       "Selain membangun produk secara langsung di Xtremax, saya juga berpengalaman memimpin delivery tim engineering dan keamanan infrastruktur sebagai IT DevOps & Security Manager di IDE Asia serta Assistant Vice President of Engineering di PLABS.ID."
@@ -69,7 +69,7 @@
       },
       {
         "num": "02",
-        "title": "DevOps & Infrastruktur Cloud",
+        "title": "DevSecOps & Infrastruktur Cloud",
         "summary": "Mengotomatisasi pipeline delivery dan lingkungan cloud yang andal — mulai dari NGINX dan kontainer Docker hingga orkestrasi Kubernetes, Terraform IaC, serta operasional berbasis keamanan.",
         "tags": ["Docker", "Kubernetes", "Terraform", "CI/CD & Keamanan"]
       },
@@ -83,7 +83,7 @@
   },
   "experience": {
     "sectionNum": "03 — PENGALAMAN",
-    "marginNote": "Perjalanan karier dari engineering langsung, manajemen DevOps, hingga latar belakang akademik.",
+    "marginNote": "Perjalanan karier dari engineering langsung, manajemen DevSecOps, hingga latar belakang akademik.",
     "title": "Karier & Pendidikan",
     "careerHeading": "RIWAYAT KARIER",
     "educationHeading": "PENDIDIKAN",
@@ -158,7 +158,7 @@
         "items": ["Go (Golang)", "Rust", "Node.js", "ExpressJS", "Supabase", "Python / Django", "Laravel"]
       },
       {
-        "category": "Cloud & DevOps",
+        "category": "Cloud & DevSecOps",
         "note": "Kontainerisasi, orkestrasi & IaC",
         "items": ["Docker", "Kubernetes", "Terraform", "Ansible", "AWS", "Google Cloud (GCP)", "Proxmox", "NGINX"]
       },
@@ -179,6 +179,7 @@
     "title": "Proyek Pilihan",
     "filterAria": "Filter proyek berdasarkan kategori",
     "scrollCue": "GULIR →",
+    "swipeCue": "GESER →",
     "stackAria": "Tech stack",
     "privateLabel": "Internal / Privat",
     "previewAltSuffix": "pratinjau aplikasi",
@@ -397,7 +398,7 @@
     },
     "footer": {
       "wordmark": "Mirza Aditya Deliantama",
-      "tagline": "Software Fullstack, DevOps & System Engineering — Bandung, Indonesia.",
+      "tagline": "Software Fullstack, DevSecOps & System Engineering — Bandung, Indonesia.",
       "socialsAria": "Tautan media sosial",
       "rights": "Hak cipta dilindungi."
     }
