@@ -6,7 +6,11 @@ import { useI18n } from "@/data/i18n";
 gsap.registerPlugin(ScrollTrigger);
 
 const WORK_IMAGES = {
+  "milikirumah.png": require("@/assets/images/work/milikirumah.png"),
+  "bearbudget.png": require("@/assets/images/work/bearbudget.png"),
   "rallyrank.png": require("@/assets/images/work/rallyrank.png"),
+  "allobank.png": require("@/assets/images/work/allobank.png"),
+  "habitat.png": require("@/assets/images/work/habitat.png"),
   "carrol.png": require("@/assets/images/work/carrol.png"),
   "katahukum.png": require("@/assets/images/work/katahukum.png"),
   "eclip.png": require("@/assets/images/work/eclip.png"),
