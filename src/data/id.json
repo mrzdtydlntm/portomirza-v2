@@ -231,7 +231,9 @@
         "summary": "Aplikasi katalog pakaian dan rekomendasi outfit yang memungkinkan pengguna memberi anotasi pada setiap item untuk merancang gaya harian.",
         "stack": ["Vue.js", "ExpressJS", "Flutter"],
         "href": "https://play.google.com/store/apps/details?id=app.spiffify.spiffify_app&hl=en",
-        "cta": "Lihat di Play Store",
+        "cta": "Play Store",
+        "secondaryHref": "https://apps.apple.com/us/app/spiffify-outfit-planner/id1593620690",
+        "secondaryCta": "App Store",
         "image": "spiffify.png"
       },
       {

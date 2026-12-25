@@ -231,7 +231,9 @@
         "summary": "Wardrobe catalog and outfit-suggestion app allowing users to annotate individual clothing items and curate daily looks effortlessly.",
         "stack": ["Vue.js", "ExpressJS", "Flutter"],
         "href": "https://play.google.com/store/apps/details?id=app.spiffify.spiffify_app&hl=en",
-        "cta": "View on Play Store",
+        "cta": "Play Store",
+        "secondaryHref": "https://apps.apple.com/us/app/spiffify-outfit-planner/id1593620690",
+        "secondaryCta": "App Store",
         "image": "spiffify.png"
       },
       {
