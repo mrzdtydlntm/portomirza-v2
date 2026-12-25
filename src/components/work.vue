@@ -95,6 +95,19 @@ export default {
         this.$refs.progressFill.style.transform = `scaleX(${Math.max(0.06, progress)})`;
       }
     },
+    onMobileSwipe() {
+      const viewport = this.$refs.viewport;
+      if (!viewport) return;
+      const maxScroll = viewport.scrollWidth - viewport.clientWidth;
+      if (maxScroll <= 0) return;
+      const progress = Math.min(1, Math.max(0, viewport.scrollLeft / maxScroll));
+      this.setProgressVisual(progress);
+      const total = this.filteredProjects.length;
+      const nextIdx = Math.min(total - 1, Math.floor(progress * total));
+      if (nextIdx !== this.activeIndex) {
+        this.activeIndex = nextIdx;
+      }
+    },
     async setFilter(id) {
       if (this.activeFilter === id) return;
       this.activeFilter = id;
@@ -144,7 +157,7 @@ export default {
 
       this._mm = gsap.matchMedia();
 
-      this._mm.add("(prefers-reduced-motion: no-preference)", () => {
+      this._mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
         const getScrollAmount = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
         if (getScrollAmount() <= 4) {
           this.setProgressVisual(1);
@@ -152,7 +165,6 @@ export default {
         }
 
         const total = this.filteredProjects.length;
-        const isMobile = window.matchMedia("(max-width: 767px)").matches;
         this.setProgressVisual(0);
 
         gsap.to(track, {
@@ -163,7 +175,7 @@ export default {
             start: "top top",
             end: () => `+=${getScrollAmount()}`,
             pin: true,
-            scrub: isMobile ? 0.65 : 1,
+            scrub: 1,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
               this.setProgressVisual(self.progress);
@@ -217,14 +229,15 @@ export default {
                   style="transform: scaleX(0.06)"
                 ></span>
               </span>
-              <span class="ed-scroll-cue ed-mono">{{ content.work.scrollCue }}</span>
+              <span class="ed-scroll-cue ed-scroll-cue-desktop ed-mono">{{ content.work.scrollCue }}</span>
+              <span class="ed-scroll-cue ed-scroll-cue-mobile ed-mono">{{ content.work.swipeCue }}</span>
             </div>
           </div>
         </div>
       </div>
 
       <!-- Horizontal scroll viewport & track -->
-      <div ref="viewport" class="ed-hscroll-viewport">
+      <div ref="viewport" class="ed-hscroll-viewport" @scroll.passive="onMobileSwipe">
         <ol ref="track" class="ed-hscroll-track">
           <li
             v-for="(project, idx) in filteredProjects"
@@ -432,6 +445,20 @@ export default {
   color: var(--color-accent);
 }
 
+.ed-scroll-cue-desktop {
+  display: none;
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .ed-scroll-cue-desktop {
+    display: inline;
+  }
+
+  .ed-scroll-cue-mobile {
+    display: none;
+  }
+}
+
 /* Horizontal viewport & track */
 .ed-hscroll-viewport {
   margin-top: 1.5rem;
@@ -451,7 +478,7 @@ export default {
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
   .ed-hscroll-viewport {
     overflow: hidden;
     scroll-snap-type: none;
